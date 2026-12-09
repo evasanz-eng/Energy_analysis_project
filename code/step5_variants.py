@@ -11,8 +11,7 @@ Note on a homotetramer: a sequence variant is present in all four copies of the
 chain, so by default the mutation is applied to every chain. Use --chains to
 restrict it.
 
-Usage
------
+Usage:
     # 1. check which annotated variants fall inside an analysed interface
     python step5_variants.py --interfaces results/interface_7.0.tsv \\
         --variants R486W T384M G332S --list_only
@@ -28,12 +27,11 @@ Variants are given in one-letter form (R486W: Arg486 -> Trp) or three-letter
 form (Arg486Trp). The wild-type residue is checked against the structure and a
 mismatch stops that variant.
 
-Output
-------
-  <outdir>/<variant>.pdbqt          mutant structure
-  <outdir>/<variant>/               full Step 2 output for the mutant
-  <outdir>/variants_summary.tsv     dG per interface, wild type vs each variant
-  <outdir>/summary_step5.txt        log
+Output:
+  <outdir>/<variant>.pdbqt - mutant structure
+  <outdir>/<variant>/ - full Step 2 output for the mutant
+  <outdir>/variants_summary.tsv - dG per interface, wild type vs each variant
+  <outdir>/summary_step5.txt - log
 """
 import argparse
 import os
@@ -52,7 +50,7 @@ UPPER3 = {v.upper(): v for v in THREE.values()}
 
 
 def parse_variant(text):
-    """'R486W' or 'Arg486Trp' -> (wt3, resnum, mut3). Returns None if unparsable."""
+    """ 'R486W' or 'Arg486Trp' -> (wt3, resnum, mut3). Returns None if unparsable. """
     m = re.fullmatch(r'([A-Z])(\d+)([A-Z])', text.strip().upper())
     if m and m.group(1) in THREE and m.group(3) in THREE:
         return THREE[m.group(1)], int(m.group(2)), THREE[m.group(3)]
@@ -63,16 +61,16 @@ def parse_variant(text):
 
 
 def interface_positions(path):
-    """{resnum: set(pairs)} from the Step 1 interface TSV."""
-    df = pd.read_csv(path, sep='\t')
+    """ {resnum: set(pairs)} from the Step 1 interface TSV. """
+    df = pd.read_csv(path, sep = '\t')
     out = {}
     for r in df.itertuples():
         out.setdefault(int(r.resnum), set()).add(r.pair)
     return out
 
 
-def build_mutant(pdb_in, variant, chains, out_pdbqt, charges, extra_ops, dry_run=False):
-    """Run check_structure: mutateside + the wild-type preparation protocol."""
+def build_mutant(pdb_in, variant, chains, out_pdbqt, charges, extra_ops, dry_run = False):
+    """ Run check_structure: mutateside + the wild-type preparation protocol. """
     wt3, num, mut3 = variant
     muts = ','.join(f'{c}:{wt3}{num}{mut3}' for c in chains)
     ops = (f'mutateside --mut {muts}; '
@@ -82,13 +80,13 @@ def build_mutant(pdb_in, variant, chains, out_pdbqt, charges, extra_ops, dry_run
            '-o', out_pdbqt, '--output_format', 'pdbqt', 'command_list', '--list', ops]
     if dry_run:
         return ' '.join(cmd), None
-    res = subprocess.run(cmd, capture_output=True, text=True)
+    res = subprocess.run(cmd, capture_output = True, text = True)
     return ' '.join(cmd), res
 
 
 def energies(pdbqt, params, pairs, asa, naccess, vdw_heavy):
-    """dG per interface for one structure."""
-    at = el.read_pdbqt(pdbqt, params, vdw_heavy_only=vdw_heavy)
+    """ dG per interface for one structure. """
+    at = el.read_pdbqt(pdbqt, params, vdw_heavy_only = vdw_heavy)
     out = {}
     for p in pairs:
         c1, c2 = p.split(':')
@@ -99,49 +97,49 @@ def energies(pdbqt, params, pairs, asa, naccess, vdw_heavy):
         d1, d2, _ = el.solvation_change(at1, at2, asa, naccess)
         e, v = en['elec1'].sum(), en['vdw1'].sum()
         s = d1.sum() + d2.sum()
-        out[f'{c1}-{c2}'] = dict(elec=e, vdw=v, solv=s, total=e + v + s)
+        out[f'{c1}-{c2}'] = dict(elec = e, vdw = v, solv = s, total = e + v + s)
     return out
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('pdb', nargs='?', help='heteroatom-free PDB of the wild type')
-    ap.add_argument('--variants', nargs='+', required=True,
-                    help='variants as R486W or Arg486Trp')
-    ap.add_argument('--interfaces', help='Step 1 interface TSV, to report which variants '
+    ap = argparse.ArgumentParser(description = __doc__,
+                                 formatter_class = argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('pdb', nargs='?', help = 'heteroatom-free PDB of the wild type')
+    ap.add_argument('--variants', nargs = '+', required = True,
+                    help = 'variants as R486W or Arg486Trp')
+    ap.add_argument('--interfaces', help = 'Step 1 interface TSV, to report which variants '
                                          'fall inside an interface')
-    ap.add_argument('--list_only', action='store_true',
-                    help='only cross the variants with the interface list and stop')
-    ap.add_argument('--chains', default='ABCD',
-                    help='chains to mutate (default ABCD: in a homotetramer the variant '
+    ap.add_argument('--list_only', action = 'store_true',
+                    help = 'only cross the variants with the interface list and stop')
+    ap.add_argument('--chains', default = 'ABCD',
+                    help = 'chains to mutate (default ABCD: in a homotetramer the variant '
                          'is present in every copy)')
-    ap.add_argument('--pairs', nargs='+', default=['A:B', 'A:C'], help='interfaces to evaluate')
-    ap.add_argument('--vdw', default='data/vdwprm', help='vdW/solvation parameter file')
-    ap.add_argument('--charges', default='CMIP', choices=['CMIP', 'ADT'],
+    ap.add_argument('--pairs', nargs = '+', default = ['A:B', 'A:C'], help = 'interfaces to evaluate')
+    ap.add_argument('--vdw', default = 'data/vdwprm', help = 'vdW/solvation parameter file')
+    ap.add_argument('--charges', default = 'CMIP', choices = ['CMIP', 'ADT'],
                     help='charge set for check_structure (must match --vdw)')
     ap.add_argument('--prep_ops',
-                    default='backbone --fix_atoms All --fix_chain none --add_caps none; '
+                    default = 'backbone --fix_atoms All --fix_chain none --add_caps none; '
                             'amide --fix All',
-                    help='check_structure operations applied after the mutation, '
+                    help = 'check_structure operations applied after the mutation, '
                          'identical to the wild-type protocol')
-    ap.add_argument('--asa', choices=['shrake', 'naccess'], default='shrake')
-    ap.add_argument('--naccess', help='path to the naccess executable')
-    ap.add_argument('--vdw_heavy', action='store_true',
-                    help='vdW over heavy atoms only, as in Step 2')
-    ap.add_argument('--wt', help='summary_step2.tsv of the wild type, to compare against '
+    ap.add_argument('--asa', choices = ['shrake', 'naccess'], default = 'shrake')
+    ap.add_argument('--naccess', help = 'path to the naccess executable')
+    ap.add_argument('--vdw_heavy', action = 'store_true',
+                    help = 'vdW over heavy atoms only, as in Step 2')
+    ap.add_argument('--wt', help = 'summary_step2.tsv of the wild type, to compare against '
                                  '(otherwise the wild type is recomputed)')
-    ap.add_argument('--wt_pdbqt', help='wild-type PDBQT, used when --wt is not given')
-    ap.add_argument('--outdir', default='results_variants')
-    ap.add_argument('--dry_run', action='store_true', help='print the commands and stop')
+    ap.add_argument('--wt_pdbqt', help = 'wild-type PDBQT, used when --wt is not given')
+    ap.add_argument('--outdir', default = 'results_variants')
+    ap.add_argument('--dry_run', action = 'store_true', help = 'print the commands and stop')
     args = ap.parse_args()
     if args.asa == 'naccess' and not args.naccess:
         ap.error('--asa naccess requires --naccess /path/to/naccess')
 
-    os.makedirs(args.outdir, exist_ok=True)
+    os.makedirs(args.outdir, exist_ok = True)
     lines = []
 
-    def log(m=''):
+    def log(m = ''):
         print(m)
         lines.append(m)
 
@@ -155,7 +153,7 @@ def main():
             continue
         parsed[v] = p
 
-    # ---- which variants sit in an interface
+    # Which variants sit in an interface
     if args.interfaces:
         pos = interface_positions(args.interfaces)
         log(f'\nVariants against {args.interfaces}:')
@@ -177,9 +175,9 @@ def main():
 
     params = el.read_vdw_params(args.vdw)
 
-    # ---- wild-type reference
+    # Wild-type reference
     if args.wt and os.path.exists(args.wt):
-        wt = pd.read_csv(args.wt, sep='\t').set_index('pair')['total'].to_dict()
+        wt = pd.read_csv(args.wt, sep = '\t').set_index('pair')['total'].to_dict()
         log(f'\nWild type read from {args.wt}')
     elif args.wt_pdbqt:
         log(f'\nComputing the wild type from {args.wt_pdbqt}')
@@ -190,7 +188,7 @@ def main():
     for k, v in wt.items():
         log(f'  {k}: dG = {v:9.2f} kcal/mol')
 
-    # ---- mutants
+    # Mutants
     rows = []
     for v, variant in parsed.items():
         wt3, num, mut3 = variant
@@ -210,23 +208,23 @@ def main():
         en = energies(out_pdbqt, params, args.pairs, args.asa, args.naccess, args.vdw_heavy)
         for pair, e in en.items():
             d = e['total'] - wt.get(pair, float('nan'))
-            rows.append(dict(variant=v, position=num, wt=wt3, mut=mut3, pair=pair,
-                             elec=e['elec'], vdw=e['vdw'], solv=e['solv'],
-                             dG=e['total'], dG_wt=wt.get(pair), ddG=d))
+            rows.append(dict(variant = v, position = num, wt = wt3, mut = mut3, pair = pair,
+                             elec = e['elec'], vdw = e['vdw'], solv = e['solv'],
+                             dG = e['total'], dG_wt = wt.get(pair), ddG = d))
             log(f'  {pair}: dG = {e["total"]:9.2f}   wild type {wt.get(pair, float("nan")):9.2f}'
                 f'   difference {d:+8.2f} kcal/mol')
 
     if rows:
         df = pd.DataFrame(rows)
-        df.to_csv(os.path.join(args.outdir, 'variants_summary.tsv'), sep='\t', index=False,
-                  float_format='%.3f')
+        df.to_csv(os.path.join(args.outdir, 'variants_summary.tsv'), sep = '\t', index = False,
+                  float_format = '%.3f')
         log('\n=== Summary (kcal/mol) ===')
         log(f'{"variant":10} {"pair":6} {"dG mutant":>10} {"dG wt":>10} {"difference":>11}')
         for r in df.itertuples():
             log(f'{r.variant:10} {r.pair:6} {r.dG:10.2f} {r.dG_wt:10.2f} {r.ddG:+11.2f}')
         log('\nA positive difference means the variant destabilises the interface.')
 
-    with open(os.path.join(args.outdir, 'summary_step5.txt'), 'w', encoding='utf-8') as fh:
+    with open(os.path.join(args.outdir, 'summary_step5.txt'), 'w', encoding = 'utf-8') as fh:
         fh.write('\n'.join(lines) + '\n')
 
 
