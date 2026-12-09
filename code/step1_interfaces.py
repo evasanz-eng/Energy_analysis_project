@@ -3,11 +3,6 @@
 Step 1 - Structure cleaning and distance-based interface definition.
 
   python step1_interface.py data/2VGB.pdb --cutoff 7.0 --clean data/2VGB_protein.pdb
-
-* --clean   writes a copy of the structure without heteroatoms (ligands, ions, water)
-* For every pair of chains, lists residues having at least one heavy atom closer
-  than --cutoff to any heavy atom of the other chain.
-* Writes results/interface_<cutoff>.tsv (chain pair, chain, residue, resname).
 """
 import argparse
 import os
