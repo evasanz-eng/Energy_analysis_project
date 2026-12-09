@@ -1,0 +1,485 @@
+Structure: data/2VGB_final.pdbqt  (31200 atoms, chains ABCD, total charge -7.69)
+Parameters: data/vdwprm  (10 atom types)   ASA method: naccess
+  chain A: net charge  -2.17
+  chain B: net charge  -1.17
+  chain C: net charge  -2.17
+  chain D: net charge  -2.18
+
+=== Interface A-B  (7908 + 7537 atoms) ===
+  WARNING: 7 atom pairs with Evdw > 2 kcal/mol (steric clashes, 48.0 kcal/mol uncapped)
+    A:ARG442     NH2   B:ARG442     NH2   d=2.38 Å  Evdw=   24.6
+    A:VAL570     O     B:ASN566     ND2   d=2.53 Å  Evdw=    6.0
+    A:ASN566     ND2   B:VAL570     O     d=2.56 Å  Evdw=    5.2
+    A:ARG449     NH1   B:CYS466     O     d=2.60 Å  Evdw=    4.1
+    A:LYS465     NZ    B:PRO446     O     d=2.63 Å  Evdw=    3.4
+    A:SER448     N     B:LYS465     O     d=2.68 Å  Evdw=    2.6
+    A:PRO446     O     B:LYS465     NZ    d=2.72 Å  Evdw=    2.0
+  Eelec                -22.88 kcal/mol
+  Evdw                 -65.60 kcal/mol
+  dGsolv(AB-A-B)        11.10 kcal/mol
+  dG(A-B) total        -77.38 kcal/mol
+  Buried ASA           2998.4 Å2
+
+  Distance interface (< 7.0 Å): 56 residues in A, 58 in B
+    Eelec+Evdw between interface residues    -80.33  of    -88.48 (91 %)
+    dGsolv of interface residues              11.10  of     11.10 (100 %)
+    vdW alone between interface residues     -58.24  of    -65.60 (89 %)
+    dGsolv by atom type:  C: -30.5 (1605 Å2)  N: +27.4 (703 Å2)  O: +17.5 (563 Å2)  S: -3.3 (126 Å2)
+
+  Energy interface (|dG_res| >= 0.5 kcal/mol): 73 residues
+    in both: 73   distance only: 41   energy only: 0   Jaccard = 0.64
+
+  Top 20 residue-residue interactions (kcal/mol)
+    res1         res2             elec      vdw    E_int  dmin  type
+    A:ARG442     B:ARG442        15.99    24.51    40.50   2.4  like-charge (repulsive); H-bond; hydrophobic/vdW contact
+    A:ARG442     B:GLU461        -4.94    -1.99    -6.93   3.4  salt bridge; hydrophobic/vdW contact
+    A:GLU461     B:ARG442        -3.97    -1.51    -5.47   3.7  salt bridge; hydrophobic/vdW contact
+    A:ARG443     B:GLU439        -4.08    -0.67    -4.75   2.9  salt bridge
+    A:GLU439     B:ARG443        -3.50    -1.09    -4.59   3.2  salt bridge
+    A:GLU453     B:LYS465        -3.52    -0.89    -4.41   3.9  ion pair (4-7 Å)
+    A:LYS465     B:GLU453        -3.12    -0.78    -3.90   4.2  ion pair (4-7 Å)
+    A:ASP67      B:ARG443        -2.80    -1.00    -3.79   3.3  ion pair (4-7 Å)
+    A:MET568     B:MET568        -2.67    -1.11    -3.78   2.8  H-bond; hydrophobic/vdW contact
+    A:ARG443     B:ASP67         -2.65    -1.02    -3.66   3.3  ion pair (4-7 Å)
+    A:GLU461     B:GLU461         4.65    -1.09     3.56   2.7  like-charge (repulsive); hydrophobic/vdW contact
+    A:GLU439     B:GLU439         5.33    -1.88     3.45   3.2  like-charge (repulsive); hydrophobic/vdW contact
+    A:LEU447     B:LYS465        -0.55    -1.88    -2.43   3.4  hydrophobic/vdW contact
+    A:GLU439     B:ARG442        -1.52    -0.75    -2.27   3.8  ion pair (4-7 Å)
+    A:LYS465     B:SER448        -0.25    -1.99    -2.24   2.9  H-bond; hydrophobic/vdW contact
+    A:ARG449     B:ASP550        -1.26    -0.92    -2.18   3.7  ion pair (4-7 Å)
+    A:ARG442     B:GLU439        -1.42    -0.65    -2.07   4.0  ion pair (4-7 Å)
+    A:ARG449     B:LEU551         0.21    -2.25    -2.04   3.3  hydrophobic/vdW contact
+    A:LYS465     B:LEU447        -0.24    -1.79    -2.04   3.9  hydrophobic/vdW contact
+    A:ASN566     B:ARG569        -0.49    -1.49    -1.98   3.3  hydrophobic/vdW contact
+
+  Ala-scan hot spots (ddG >= 2.0 kcal/mol):
+    B:LYS465     ddG=  9.23  (dG_res=-12.63, elec= -8.32, vdw= -5.06, solv=  0.74)
+    A:LYS465     ddG=  7.96  (dG_res=-11.64, elec= -6.11, vdw= -6.24, solv=  0.71)
+    B:ARG443     ddG=  5.64  (dG_res= -6.58, elec= -3.46, vdw= -5.39, solv=  2.27)
+    A:ARG443     ddG=  5.27  (dG_res= -6.35, elec= -3.34, vdw= -5.54, solv=  2.53)
+    A:VAL454     ddG=  3.62  (dG_res= -6.28, elec=  0.03, vdw= -5.09, solv= -1.22)
+    A:GLU453     ddG=  3.39  (dG_res= -4.03, elec= -2.77, vdw= -1.28, solv=  0.02)
+    B:VAL454     ddG=  3.38  (dG_res= -5.73, elec=  0.05, vdw= -4.54, solv= -1.23)
+    B:GLU461     ddG=  3.31  (dG_res= -5.79, elec=  0.53, vdw= -6.67, solv=  0.36)
+    B:LEU551     ddG=  3.14  (dG_res= -3.96, elec=  0.20, vdw= -3.32, solv= -0.84)
+    B:ARG449     ddG=  3.13  (dG_res= -4.16, elec= -2.88, vdw= -4.03, solv=  2.75)
+    B:MET568     ddG=  3.03  (dG_res= -8.36, elec= -3.29, vdw= -4.88, solv= -0.18)
+    A:MET568     ddG=  2.98  (dG_res= -8.27, elec= -3.32, vdw= -4.79, solv= -0.16)
+    B:VAL570     ddG=  2.90  (dG_res= -4.90, elec= -3.95, vdw= -0.67, solv= -0.28)
+    A:ILE457     ddG=  2.90  (dG_res= -4.31, elec=  0.25, vdw= -3.62, solv= -0.94)
+    B:GLU453     ddG=  2.83  (dG_res= -3.41, elec= -2.30, vdw= -1.11, solv= -0.01)
+    B:ILE457     ddG=  2.80  (dG_res= -4.14, elec=  0.25, vdw= -3.45, solv= -0.94)
+    B:LEU447     ddG=  2.58  (dG_res= -5.20, elec= -0.37, vdw= -3.38, solv= -1.45)
+    A:LEU447     ddG=  2.37  (dG_res= -5.64, elec= -0.69, vdw= -3.37, solv= -1.58)
+    A:VAL570     ddG=  2.32  (dG_res= -2.40, elec= -3.31, vdw=  1.20, solv= -0.29)
+    A:LEU551     ddG=  2.29  (dG_res= -2.73, elec=  0.16, vdw= -2.13, solv= -0.76)
+    A:GLU461     ddG=  2.27  (dG_res= -4.56, elec=  1.37, vdw= -6.27, solv=  0.34)
+    B:ILE567     ddG=  2.09  (dG_res= -4.67, elec= -0.41, vdw= -3.56, solv= -0.70)
+    A:ILE567     ddG=  2.06  (dG_res= -4.71, elec= -0.36, vdw= -3.68, solv= -0.67)
+    A:ARG449     ddG=  2.05  (dG_res= -3.61, elec= -3.69, vdw= -3.15, solv=  3.24)
+    B:ARG569     ddG=  2.04  (dG_res= -5.15, elec= -0.07, vdw= -4.42, solv= -0.67)
+
+  Correlation dG_res vs Ala-scan ddG (interface residues): r = -0.98
+
+=== Interface A-C  (7908 + 7908 atoms) ===
+  WARNING: 7 atom pairs with Evdw > 2 kcal/mol (steric clashes, 23.3 kcal/mol uncapped)
+    A:GLN372     OE1   C:ARG385     N     d=2.50 Å  Evdw=    7.2
+    A:TYR218     OH    C:ARG382     NH2   d=2.59 Å  Evdw=    4.4
+    A:SER389     OG    C:ASP390     OD1   d=2.57 Å  Evdw=    2.6
+    A:ARG359     NH1   C:CYS74      O     d=2.68 Å  Evdw=    2.5
+    A:ASP390     OD1   C:SER389     OG    d=2.59 Å  Evdw=    2.3
+    A:ARG385     N     C:GLN372     OE1   d=2.70 Å  Evdw=    2.2
+    A:HIE317     NE2   C:ASP79      OD1   d=2.71 Å  Evdw=    2.2
+  Eelec               -124.91 kcal/mol
+  Evdw                -188.24 kcal/mol
+  dGsolv(AB-A-B)       -11.82 kcal/mol
+  dG(A-B) total       -324.97 kcal/mol
+  Buried ASA           5849.4 Å2
+
+  Distance interface (< 7.0 Å): 110 residues in A, 107 in C
+    Eelec+Evdw between interface residues   -295.61  of   -313.15 (94 %)
+    dGsolv of interface residues             -11.82  of    -11.82 (100 %)
+    vdW alone between interface residues    -173.37  of   -188.24 (92 %)
+    dGsolv by atom type:  C: -73.9 (3890 Å2)  N: +32.7 (839 Å2)  O: +31.8 (1026 Å2)  S: -2.5 (94 Å2)
+
+  Energy interface (|dG_res| >= 0.5 kcal/mol): 171 residues
+    in both: 167   distance only: 50   energy only: 4   Jaccard = 0.76
+    energy-only residues (outside distance cutoff, mostly long-range electrostatics):
+      A:ARG322     dG=  -0.71  elec=  -0.64  dmin=  8.6 Å
+      C:ARG322     dG=  -0.67  elec=  -0.60  dmin=  8.9 Å
+      C:ARG435     dG=  -0.52  elec=  -0.36  dmin=  9.2 Å
+      C:GLU318     dG=   0.57  elec=   0.65  dmin=  7.0 Å
+
+  Top 20 residue-residue interactions (kcal/mol)
+    res1         res2             elec      vdw    E_int  dmin  type
+    A:LYS348     C:GLU427        -9.41     0.44    -8.98   2.8  salt bridge; H-bond; hydrophobic/vdW contact
+    A:GLU427     C:LYS348        -7.81    -0.99    -8.80   3.0  salt bridge; H-bond; hydrophobic/vdW contact
+    A:LYS348     C:GLU81         -5.88    -0.90    -6.78   3.1  salt bridge; H-bond; hydrophobic/vdW contact
+    A:GLU81      C:LYS348        -5.35    -1.17    -6.52   3.3  salt bridge; hydrophobic/vdW contact
+    A:LYS321     C:ASP77         -5.33    -0.86    -6.19   3.2  salt bridge; H-bond
+    A:ARG385     C:ASP221        -4.70    -0.99    -5.69   3.1  salt bridge; H-bond
+    A:LYS179     C:GLU416        -5.03    -0.35    -5.38   3.1  salt bridge
+    A:ASP77      C:LYS321        -4.21    -0.70    -4.91   3.5  salt bridge
+    A:LYS321     C:ASP79         -2.91    -1.14    -4.05   3.3  ion pair (4-7 Å); hydrophobic/vdW contact
+    A:ASP79      C:HIE317        -2.77    -1.21    -3.98   3.2  H-bond; hydrophobic/vdW contact
+    A:GLU440     C:PHE69         -2.41    -1.43    -3.84   3.0  H-bond; hydrophobic/vdW contact
+    A:PHE69      C:GLU440        -2.66    -1.15    -3.81   2.9  H-bond; hydrophobic/vdW contact
+    A:CYS74      C:ARG359        -2.93    -0.66    -3.59   2.7  H-bond; hydrophobic/vdW contact
+    A:LYS348     C:ILE78         -2.31    -1.22    -3.53   3.0  H-bond; hydrophobic/vdW contact
+    A:GLU440     C:THR68         -1.56    -1.89    -3.45   3.1  hydrophobic/vdW contact
+    A:ARG359     C:CYS74         -3.41    -0.01    -3.42   2.7  H-bond; hydrophobic/vdW contact
+    A:THR68      C:GLU440        -1.61    -1.80    -3.41   3.1  hydrophobic/vdW contact
+    A:ASP79      C:LYS321        -2.53    -0.86    -3.39   3.7  ion pair (4-7 Å); hydrophobic/vdW contact
+    A:ILE78      C:LYS348        -2.25    -0.93    -3.18   2.9  H-bond; hydrophobic/vdW contact
+    A:GLU440     C:LEU70         -2.27    -0.87    -3.14   2.9  H-bond; hydrophobic/vdW contact
+
+  Ala-scan hot spots (ddG >= 2.0 kcal/mol):
+    A:LYS348     ddG= 20.49  (dG_res=-22.60, elec=-18.55, vdw= -4.44, solv=  0.39)
+    C:LYS348     ddG= 19.62  (dG_res=-21.47, elec=-16.36, vdw= -5.56, solv=  0.44)
+    A:ARG385     ddG= 15.19  (dG_res=-20.41, elec=-12.15, vdw=-10.47, solv=  2.21)
+    C:ARG385     ddG= 12.36  (dG_res=-13.78, elec=-10.23, vdw= -5.69, solv=  2.13)
+    A:LYS321     ddG=  9.87  (dG_res=-10.19, elec= -8.05, vdw= -2.58, solv=  0.44)
+    C:GLU427     ddG=  9.48  (dG_res=-12.17, elec= -8.50, vdw= -3.56, solv= -0.11)
+    A:GLU427     ddG=  9.12  (dG_res=-11.51, elec= -6.81, vdw= -4.57, solv= -0.14)
+    C:LYS321     ddG=  8.11  (dG_res= -8.36, elec= -6.61, vdw= -2.08, solv=  0.33)
+    A:PHE350     ddG=  7.57  (dG_res= -9.60, elec=  0.07, vdw= -7.77, solv= -1.91)
+    C:PHE350     ddG=  7.33  (dG_res= -9.33, elec=  0.07, vdw= -7.48, solv= -1.92)
+    A:GLU440     ddG=  7.18  (dG_res= -8.56, elec= -4.64, vdw= -5.01, solv=  1.10)
+    C:ILE78      ddG=  6.48  (dG_res=-10.80, elec= -1.88, vdw= -6.62, solv= -2.30)
+    C:GLU440     ddG=  6.41  (dG_res= -7.78, elec= -5.16, vdw= -3.75, solv=  1.14)
+    C:ASP221     ddG=  6.37  (dG_res= -7.99, elec= -6.70, vdw= -1.73, solv=  0.45)
+    A:ILE78      ddG=  6.20  (dG_res= -9.88, elec= -1.82, vdw= -5.81, solv= -2.25)
+    C:GLU81      ddG=  6.17  (dG_res= -6.37, elec= -5.47, vdw= -1.23, solv=  0.32)
+    C:ASP77      ddG=  6.12  (dG_res= -8.59, elec= -6.45, vdw= -2.54, solv=  0.40)
+    A:ASP79      ddG=  6.02  (dG_res= -7.85, elec= -5.93, vdw= -2.98, solv=  1.06)
+    A:GLU81      ddG=  5.73  (dG_res= -5.90, elec= -4.78, vdw= -1.45, solv=  0.33)
+    C:LEU70      ddG=  5.38  (dG_res= -9.34, elec= -2.35, vdw= -4.86, solv= -2.12)
+    C:ARG359     ddG=  5.31  (dG_res= -6.67, elec= -5.05, vdw= -1.98, solv=  0.36)
+    A:LYS380     ddG=  5.30  (dG_res= -6.00, elec= -4.56, vdw= -1.66, solv=  0.23)
+    A:LEU70      ddG=  5.29  (dG_res= -8.29, elec= -2.45, vdw= -3.68, solv= -2.17)
+    A:ARG359     ddG=  5.24  (dG_res= -6.66, elec= -5.60, vdw= -1.56, solv=  0.50)
+    A:LEU351     ddG=  5.14  (dG_res= -7.61, elec=  0.13, vdw= -6.15, solv= -1.58)
+    C:LEU351     ddG=  4.94  (dG_res= -7.26, elec=  0.12, vdw= -5.82, solv= -1.55)
+    A:ASP77      ddG=  4.85  (dG_res= -7.04, elec= -5.19, vdw= -2.21, solv=  0.36)
+    A:LYS354     ddG=  4.77  (dG_res= -7.39, elec= -3.18, vdw= -3.84, solv= -0.37)
+    C:HIE317     ddG=  4.43  (dG_res= -4.59, elec= -2.96, vdw= -2.13, solv=  0.50)
+    C:LYS354     ddG=  4.35  (dG_res= -6.59, elec= -3.73, vdw= -2.52, solv= -0.34)
+    A:ARG382     ddG=  4.16  (dG_res= -5.81, elec= -3.04, vdw= -4.00, solv=  1.24)
+    C:ASP79      ddG=  4.06  (dG_res= -6.19, elec= -7.80, vdw=  0.38, solv=  1.23)
+    C:LYS380     ddG=  3.89  (dG_res= -4.72, elec= -3.31, vdw= -1.62, solv=  0.21)
+    A:CYS74      ddG=  3.74  (dG_res= -8.05, elec= -2.94, vdw= -4.34, solv= -0.77)
+    A:LYS179     ddG=  3.72  (dG_res= -3.82, elec= -3.80, vdw= -0.99, solv=  0.96)
+    C:GLU416     ddG=  3.61  (dG_res= -3.62, elec= -3.37, vdw= -0.80, solv=  0.55)
+    C:GLU347     ddG=  3.56  (dG_res= -7.74, elec= -0.33, vdw= -6.55, solv= -0.85)
+    A:ASP390     ddG=  3.52  (dG_res= -5.82, elec= -3.77, vdw= -2.11, solv=  0.06)
+    C:CYS74      ddG=  3.50  (dG_res= -8.28, elec= -3.47, vdw= -4.07, solv= -0.75)
+    C:LEU223     ddG=  3.15  (dG_res= -4.23, elec=  0.07, vdw= -3.02, solv= -1.27)
+    C:GLN372     ddG=  3.06  (dG_res= -5.52, elec= -3.66, vdw= -3.19, solv=  1.33)
+    A:GLU347     ddG=  2.90  (dG_res= -7.73, elec= -0.28, vdw= -6.50, solv= -0.95)
+    C:PRO381     ddG=  2.80  (dG_res= -4.97, elec= -0.29, vdw= -3.54, solv= -1.14)
+    A:MET355     ddG=  2.74  (dG_res= -7.44, elec= -1.00, vdw= -5.65, solv= -0.79)
+    C:LEU73      ddG=  2.49  (dG_res= -6.42, elec= -0.83, vdw= -4.85, solv= -0.74)
+    C:ASN393     ddG=  2.47  (dG_res= -3.78, elec= -2.22, vdw= -3.00, solv=  1.44)
+    C:ASP390     ddG=  2.42  (dG_res= -4.61, elec= -2.93, vdw= -1.81, solv=  0.13)
+    A:LEU223     ddG=  2.41  (dG_res= -4.32, elec= -0.11, vdw= -3.08, solv= -1.14)
+    C:MET355     ddG=  2.33  (dG_res= -6.14, elec= -0.66, vdw= -4.78, solv= -0.71)
+    A:LEU73      ddG=  2.31  (dG_res= -5.62, elec= -0.65, vdw= -4.25, solv= -0.72)
+    C:MET420     ddG=  2.30  (dG_res= -2.68, elec= -0.07, vdw= -2.08, solv= -0.53)
+    A:HIE317     ddG=  2.25  (dG_res= -2.50, elec= -4.52, vdw=  1.48, solv=  0.54)
+    C:GLU375     ddG=  2.11  (dG_res= -2.62, elec= -1.35, vdw= -1.07, solv= -0.19)
+    A:GLU375     ddG=  2.11  (dG_res= -2.62, elec= -1.31, vdw= -1.14, solv= -0.18)
+    A:MET420     ddG=  2.04  (dG_res= -2.39, elec= -0.03, vdw= -1.87, solv= -0.49)
+    A:THR388     ddG=  2.04  (dG_res= -4.04, elec= -0.48, vdw= -2.99, solv= -0.58)
+    A:PHE69      ddG=  2.00  (dG_res= -6.29, elec= -2.40, vdw= -3.58, solv= -0.32)
+
+  Correlation dG_res vs Ala-scan ddG (interface residues): r = -0.95
+
+=== Interface A-D  (7908 + 7847 atoms) ===
+  Eelec                  2.47 kcal/mol
+  Evdw                  -2.14 kcal/mol
+  dGsolv(AB-A-B)        -0.17 kcal/mol
+  dG(A-B) total          0.15 kcal/mol
+  Buried ASA             43.3 Å2
+
+  Distance interface (< 7.0 Å): 3 residues in A, 3 in D
+    Eelec+Evdw between interface residues      3.12  of      0.33 (total ~0, % not meaningful)
+    dGsolv of interface residues              -0.17  of     -0.17 (total ~0, % not meaningful)
+    vdW alone between interface residues      -0.76  of     -2.14 (35 %)
+    dGsolv by atom type:  C: -0.6 (30 Å2)  O: +0.4 (13 Å2)
+
+  Energy interface (|dG_res| >= 0.5 kcal/mol): 8 residues
+    in both: 4   distance only: 2   energy only: 4   Jaccard = 0.40
+    energy-only residues (outside distance cutoff, mostly long-range electrostatics):
+      A:ARG435     dG=  -1.00  elec=  -0.88  dmin=  7.4 Å
+      D:ARG435     dG=  -0.93  elec=  -0.82  dmin=  7.3 Å
+      A:ARG443     dG=  -0.59  elec=  -0.42  dmin=  7.1 Å
+      D:ARG443     dG=  -0.55  elec=  -0.39  dmin=  7.1 Å
+
+  Top 20 residue-residue interactions (kcal/mol)
+    res1         res2             elec      vdw    E_int  dmin  type
+    A:ASP67      D:ASP67          1.71    -0.55     1.16   5.0  long-range electrostatic
+    A:ASP67      D:GLU71          0.92    -0.04     0.88   6.9  long-range electrostatic
+    A:GLU71      D:ASP67          0.91    -0.04     0.87   7.0  long-range electrostatic
+    A:ARG443     D:ARG443         0.77    -0.07     0.70   7.1  long-range electrostatic
+    A:ARG435     D:ASP67         -0.64    -0.04    -0.68   7.7  long-range electrostatic
+    A:GLU440     D:ARG443        -0.63    -0.02    -0.65   7.8  long-range electrostatic
+    A:ASP67      D:ARG435        -0.61    -0.03    -0.64   7.9  long-range electrostatic
+    A:ARG443     D:GLU440        -0.62    -0.02    -0.64   7.8  long-range electrostatic
+    A:ARG435     D:GLU71         -0.47    -0.01    -0.48   9.5  long-range electrostatic
+    A:ARG443     D:GLU439        -0.46    -0.01    -0.47  10.0  long-range electrostatic
+    A:GLU71      D:ARG435        -0.46    -0.01    -0.47   9.6  long-range electrostatic
+    A:GLU439     D:ARG443        -0.45    -0.01    -0.45  10.2  long-range electrostatic
+    A:GLU71      D:GLU71          0.45    -0.00     0.45  10.8  long-range electrostatic
+    A:GLU439     D:ASP67          0.42    -0.01     0.41   9.6  long-range electrostatic
+    A:ASP67      D:GLU439         0.40    -0.01     0.39   9.9  long-range electrostatic
+    A:GLU439     D:GLU439         0.38    -0.00     0.38  11.8  long-range electrostatic
+    A:ARG435     D:ARG435         0.36    -0.00     0.35  11.1  long-range electrostatic
+    A:GLU440     D:GLU439         0.34    -0.00     0.34  12.3  long-range electrostatic
+    A:GLU439     D:GLU440         0.33    -0.00     0.33  12.5  long-range electrostatic
+    A:ARG443     D:ASP67         -0.31    -0.00    -0.31  11.1  long-range electrostatic
+
+  Ala-scan hot spots (ddG >= 2.0 kcal/mol):
+
+  Correlation dG_res vs Ala-scan ddG (interface residues): r = -1.00
+
+=== Interface C-D  (7908 + 7847 atoms) ===
+  WARNING: 10 atom pairs with Evdw > 2 kcal/mol (steric clashes, 29.2 kcal/mol uncapped)
+    C:ARG442     NH2   D:ARG442     NH2   d=2.67 Å  Evdw=    4.8
+    C:ASN566     ND2   D:VAL570     O     d=2.64 Å  Evdw=    3.3
+    C:LYS465     NZ    D:PRO446     O     d=2.64 Å  Evdw=    3.3
+    C:PRO446     O     D:LYS465     NZ    d=2.65 Å  Evdw=    3.1
+    C:ARG435     NH1   D:ARG443     NE    d=2.76 Å  Evdw=    3.1
+    C:GLU461     OE1   D:GLU461     OE1   d=2.56 Å  Evdw=    2.8
+    C:MET568     O     D:MET568     N     d=2.70 Å  Evdw=    2.2
+    C:ARG449     NH1   D:CYS466     O     d=2.71 Å  Evdw=    2.2
+  Eelec                -27.73 kcal/mol
+  Evdw                 -92.91 kcal/mol
+  dGsolv(AB-A-B)        11.84 kcal/mol
+  dG(A-B) total       -108.80 kcal/mol
+  Buried ASA           3037.8 Å2
+
+  Distance interface (< 7.0 Å): 60 residues in C, 56 in D
+    Eelec+Evdw between interface residues   -112.19  of   -120.64 (93 %)
+    dGsolv of interface residues              11.84  of     11.84 (100 %)
+    vdW alone between interface residues     -85.30  of    -92.91 (92 %)
+    dGsolv by atom type:  C: -30.9 (1625 Å2)  N: +28.6 (732 Å2)  O: +17.3 (559 Å2)  S: -3.2 (121 Å2)
+
+  Energy interface (|dG_res| >= 0.5 kcal/mol): 78 residues
+    in both: 77   distance only: 39   energy only: 1   Jaccard = 0.66
+    energy-only residues (outside distance cutoff, mostly long-range electrostatics):
+      C:ILE573     dG=  -0.52  elec=  -0.39  dmin=  7.5 Å
+
+  Top 20 residue-residue interactions (kcal/mol)
+    res1         res2             elec      vdw    E_int  dmin  type
+    C:ARG442     D:ARG442         8.92     3.39    12.32   2.7  like-charge (repulsive); H-bond; hydrophobic/vdW contact
+    C:GLU461     D:ARG442        -4.98    -2.03    -7.02   3.4  salt bridge; hydrophobic/vdW contact
+    C:GLU461     D:GLU461         5.47     0.78     6.25   2.6  like-charge (repulsive); hydrophobic/vdW contact
+    C:ARG442     D:GLU461        -4.37    -1.75    -6.11   3.6  salt bridge; hydrophobic/vdW contact
+    C:ARG435     D:ARG443         4.58     0.73     5.31   2.8  like-charge (repulsive); H-bond; hydrophobic/vdW contact
+    C:GLU439     D:ARG443        -3.70    -0.74    -4.43   3.1  salt bridge
+    C:GLU439     D:GLU439         6.42    -2.03     4.39   3.1  like-charge (repulsive); hydrophobic/vdW contact
+    C:ARG443     D:GLU439        -3.30    -0.86    -4.16   3.3  salt bridge
+    C:ASP67      D:ARG443        -2.93    -1.17    -4.10   3.3  ion pair (4-7 Å)
+    C:ARG443     D:ASP67         -2.89    -1.16    -4.05   3.4  ion pair (4-7 Å)
+    C:GLU453     D:LYS465        -2.93    -0.69    -3.61   4.2  ion pair (4-7 Å)
+    C:LYS465     D:GLU453        -2.82    -0.66    -3.48   4.2  ion pair (4-7 Å)
+    C:VAL570     D:ASN566        -3.23    -0.21    -3.45   2.7  H-bond; hydrophobic/vdW contact
+    C:ARG443     D:ARG435         4.00    -1.46     2.54   2.9  like-charge (repulsive); H-bond; hydrophobic/vdW contact
+    C:LYS465     D:LEU447        -0.55    -1.96    -2.51   3.3  hydrophobic/vdW contact
+    C:SER448     D:LYS465        -1.09    -1.40    -2.49   2.9  H-bond; hydrophobic/vdW contact
+    C:LEU447     D:LYS465        -0.52    -1.95    -2.47   3.5  hydrophobic/vdW contact
+    C:LEU551     D:ARG449         0.28    -2.57    -2.30   3.4  hydrophobic/vdW contact
+    C:ASP550     D:ARG449        -1.27    -1.01    -2.28   3.5  ion pair (4-7 Å)
+    C:LYS465     D:SER448        -1.20    -1.03    -2.23   2.8  H-bond; hydrophobic/vdW contact
+
+  Ala-scan hot spots (ddG >= 2.0 kcal/mol):
+    D:LYS465     ddG=  8.07  (dG_res=-12.46, elec= -7.04, vdw= -6.20, solv=  0.79)
+    C:LYS465     ddG=  7.68  (dG_res=-12.10, elec= -7.38, vdw= -5.52, solv=  0.80)
+    D:ARG449     ddG=  4.26  (dG_res= -5.80, elec= -3.85, vdw= -5.20, solv=  3.26)
+    C:ARG443     ddG=  3.80  (dG_res= -4.73, elec= -2.67, vdw= -4.58, solv=  2.51)
+    C:ARG449     ddG=  3.75  (dG_res= -5.12, elec= -3.60, vdw= -4.69, solv=  3.16)
+    D:VAL454     ddG=  3.56  (dG_res= -6.17, elec=  0.03, vdw= -4.95, solv= -1.24)
+    C:VAL454     ddG=  3.50  (dG_res= -5.97, elec=  0.03, vdw= -4.75, solv= -1.26)
+    C:LEU551     ddG=  3.24  (dG_res= -4.10, elec=  0.27, vdw= -3.56, solv= -0.81)
+    C:MET568     ddG=  3.24  (dG_res= -7.22, elec= -4.01, vdw= -3.04, solv= -0.17)
+    D:MET568     ddG=  3.17  (dG_res= -7.13, elec= -4.01, vdw= -2.98, solv= -0.14)
+    D:ILE457     ddG=  3.14  (dG_res= -4.54, elec=  0.27, vdw= -3.88, solv= -0.93)
+    D:LEU551     ddG=  3.05  (dG_res= -3.83, elec=  0.23, vdw= -3.25, solv= -0.82)
+    C:VAL570     ddG=  2.87  (dG_res= -7.72, elec= -3.25, vdw= -4.16, solv= -0.31)
+    C:ILE457     ddG=  2.83  (dG_res= -4.27, elec=  0.24, vdw= -3.52, solv= -0.99)
+    D:LEU447     ddG=  2.80  (dG_res= -5.98, elec= -0.68, vdw= -3.71, solv= -1.59)
+    D:VAL570     ddG=  2.76  (dG_res= -6.13, elec= -3.45, vdw= -2.36, solv= -0.32)
+    C:GLU453     ddG=  2.64  (dG_res= -3.20, elec= -2.13, vdw= -1.06, solv= -0.01)
+    C:LEU447     ddG=  2.53  (dG_res= -5.72, elec= -0.64, vdw= -3.66, solv= -1.42)
+    D:GLU453     ddG=  2.53  (dG_res= -3.10, elec= -2.04, vdw= -1.05, solv= -0.01)
+    C:ILE567     ddG=  2.28  (dG_res= -5.34, elec= -0.58, vdw= -4.06, solv= -0.71)
+    D:ARG569     ddG=  2.24  (dG_res= -5.45, elec= -0.06, vdw= -4.66, solv= -0.73)
+    C:ARG569     ddG=  2.23  (dG_res= -5.38, elec= -0.02, vdw= -4.68, solv= -0.67)
+    D:ILE567     ddG=  2.17  (dG_res= -5.23, elec= -0.60, vdw= -3.95, solv= -0.68)
+
+  Correlation dG_res vs Ala-scan ddG (interface residues): r = -0.91
+
+=== Interface B-D  (7537 + 7847 atoms) ===
+  WARNING: 4 atom pairs with Evdw > 2 kcal/mol (steric clashes, 9.0 kcal/mol uncapped)
+    B:ARG385     NH2   D:GLY338     O     d=2.68 Å  Evdw=    2.5
+    B:ARG359     NH1   D:CYS74      O     d=2.70 Å  Evdw=    2.3
+    B:CYS74      O     D:ARG359     NH1   d=2.70 Å  Evdw=    2.2
+    B:ASP390     OD1   D:SER389     OG    d=2.61 Å  Evdw=    2.0
+  Eelec               -126.45 kcal/mol
+  Evdw                -200.91 kcal/mol
+  dGsolv(AB-A-B)       -15.44 kcal/mol
+  dG(A-B) total       -342.79 kcal/mol
+  Buried ASA           5676.8 Å2
+
+  Distance interface (< 7.0 Å): 109 residues in B, 108 in D
+    Eelec+Evdw between interface residues   -309.59  of   -327.35 (95 %)
+    dGsolv of interface residues             -15.44  of    -15.44 (100 %)
+    vdW alone between interface residues    -186.74  of   -200.91 (93 %)
+    dGsolv by atom type:  C: -73.0 (3844 Å2)  N: +29.4 (753 Å2)  O: +30.6 (988 Å2)  S: -2.4 (92 Å2)
+
+  Energy interface (|dG_res| >= 0.5 kcal/mol): 166 residues
+    in both: 161   distance only: 56   energy only: 5   Jaccard = 0.73
+    energy-only residues (outside distance cutoff, mostly long-range electrostatics):
+      D:ASP220     dG=  -1.60  elec=  -1.38  dmin=  7.3 Å
+      B:ARG322     dG=  -0.70  elec=  -0.63  dmin=  8.7 Å
+      D:ARG322     dG=  -0.60  elec=  -0.53  dmin=  8.6 Å
+      D:GLU241     dG=  -0.56  elec=  -0.43  dmin=  8.7 Å
+      B:ARG435     dG=  -0.50  elec=  -0.36  dmin=  9.4 Å
+
+  Top 20 residue-residue interactions (kcal/mol)
+    res1         res2             elec      vdw    E_int  dmin  type
+    B:GLU427     D:LYS348        -7.92    -0.82    -8.74   2.9  salt bridge; H-bond; hydrophobic/vdW contact
+    B:LYS348     D:GLU427        -8.33    -0.21    -8.54   2.9  salt bridge; H-bond; hydrophobic/vdW contact
+    B:GLU81      D:LYS348        -5.92    -0.99    -6.91   3.1  salt bridge; H-bond; hydrophobic/vdW contact
+    B:LYS348     D:GLU81         -5.78    -1.06    -6.85   3.2  salt bridge; H-bond; hydrophobic/vdW contact
+    B:ASP221     D:ARG385        -6.28     0.11    -6.16   2.8  salt bridge; H-bond
+    B:ARG385     D:ASP221        -4.89    -0.89    -5.78   3.1  salt bridge; H-bond
+    B:LYS321     D:ASP77         -4.94    -0.79    -5.72   3.3  salt bridge; H-bond
+    B:ASP77      D:LYS321        -4.72    -0.79    -5.51   3.4  salt bridge; H-bond
+    B:ASP79      D:LYS321        -3.13    -1.09    -4.23   3.3  salt bridge; hydrophobic/vdW contact
+    B:ASP79      D:HIE317        -3.18    -0.97    -4.16   3.0  H-bond; hydrophobic/vdW contact
+    B:HIE317     D:ASP79         -3.25    -0.84    -4.10   3.0  H-bond; hydrophobic/vdW contact
+    B:GLU440     D:PHE69         -2.82    -1.25    -4.07   2.9  H-bond; hydrophobic/vdW contact
+    B:PHE69      D:GLU440        -2.66    -1.24    -3.90   2.9  H-bond; hydrophobic/vdW contact
+    B:ILE78      D:LYS348        -2.64    -1.24    -3.88   2.9  H-bond; hydrophobic/vdW contact
+    B:LYS321     D:ASP79         -2.72    -1.04    -3.76   3.5  ion pair (4-7 Å); hydrophobic/vdW contact
+    B:GLN372     D:ARG385        -2.34    -1.33    -3.67   2.8  H-bond; hydrophobic/vdW contact
+    B:LYS348     D:ILE78         -2.11    -1.54    -3.65   3.1  H-bond; hydrophobic/vdW contact
+    B:CYS74      D:ARG359        -3.16    -0.33    -3.49   2.7  H-bond; hydrophobic/vdW contact
+    B:GLU440     D:THR68         -1.43    -1.96    -3.40   3.4  hydrophobic/vdW contact
+    B:THR68      D:GLU440        -1.51    -1.86    -3.37   3.2  hydrophobic/vdW contact
+
+  Ala-scan hot spots (ddG >= 2.0 kcal/mol):
+    D:LYS348     ddG= 20.34  (dG_res=-22.12, elec=-17.15, vdw= -5.47, solv=  0.51)
+    B:LYS348     ddG= 20.01  (dG_res=-21.85, elec=-17.02, vdw= -5.27, solv=  0.44)
+    D:ARG385     ddG= 16.33  (dG_res=-22.20, elec=-13.14, vdw=-11.31, solv=  2.25)
+    B:ARG385     ddG= 14.71  (dG_res=-20.55, elec=-12.56, vdw=-10.21, solv=  2.23)
+    D:LYS321     ddG=  9.44  (dG_res= -9.72, elec= -7.59, vdw= -2.47, solv=  0.34)
+    B:LYS321     ddG=  9.19  (dG_res= -9.48, elec= -7.48, vdw= -2.42, solv=  0.43)
+    B:GLU427     ddG=  9.14  (dG_res=-11.57, elec= -6.98, vdw= -4.37, solv= -0.22)
+    D:GLU427     ddG=  8.95  (dG_res=-11.44, elec= -7.44, vdw= -3.83, solv= -0.16)
+    B:PHE350     ddG=  7.42  (dG_res= -9.42, elec=  0.07, vdw= -7.58, solv= -1.91)
+    D:PHE350     ddG=  7.40  (dG_res= -9.47, elec=  0.08, vdw= -7.61, solv= -1.94)
+    D:GLU440     ddG=  7.18  (dG_res= -8.62, elec= -5.03, vdw= -4.69, solv=  1.10)
+    B:GLU440     ddG=  7.01  (dG_res= -8.49, elec= -4.49, vdw= -5.06, solv=  1.07)
+    B:ASP79      ddG=  6.77  (dG_res= -8.63, elec= -6.86, vdw= -2.92, solv=  1.15)
+    B:ASP221     ddG=  6.39  (dG_res= -8.29, elec= -8.15, vdw= -0.79, solv=  0.66)
+    D:ASP79      ddG=  6.36  (dG_res= -8.23, elec= -6.58, vdw= -2.76, solv=  1.10)
+    D:ILE78      ddG=  6.24  (dG_res=-10.48, elec= -1.64, vdw= -6.57, solv= -2.26)
+    B:GLU81      ddG=  6.20  (dG_res= -6.34, elec= -5.41, vdw= -1.28, solv=  0.34)
+    B:ILE78      ddG=  6.17  (dG_res=-10.63, elec= -2.17, vdw= -6.18, solv= -2.28)
+    D:GLU81      ddG=  6.16  (dG_res= -6.33, elec= -5.32, vdw= -1.36, solv=  0.35)
+    D:ASP221     ddG=  6.10  (dG_res= -7.79, elec= -6.67, vdw= -1.57, solv=  0.45)
+    D:ASP77      ddG=  5.68  (dG_res= -7.88, elec= -5.98, vdw= -2.29, solv=  0.39)
+    B:ASP77      ddG=  5.44  (dG_res= -7.57, elec= -5.69, vdw= -2.25, solv=  0.37)
+    D:LEU70      ddG=  5.39  (dG_res= -9.32, elec= -2.12, vdw= -5.06, solv= -2.15)
+    B:LEU70      ddG=  5.38  (dG_res= -9.28, elec= -2.57, vdw= -4.64, solv= -2.07)
+    B:ARG359     ddG=  5.33  (dG_res= -6.60, elec= -5.44, vdw= -1.61, solv=  0.46)
+    D:ARG359     ddG=  5.27  (dG_res= -6.69, elec= -5.32, vdw= -1.81, solv=  0.43)
+    B:LEU351     ddG=  4.90  (dG_res= -7.31, elec=  0.10, vdw= -5.81, solv= -1.60)
+    D:LYS380     ddG=  4.82  (dG_res= -5.57, elec= -3.87, vdw= -1.86, solv=  0.16)
+    D:LEU351     ddG=  4.82  (dG_res= -7.16, elec=  0.08, vdw= -5.59, solv= -1.65)
+    B:LYS354     ddG=  4.81  (dG_res= -7.26, elec= -3.50, vdw= -3.49, solv= -0.27)
+    B:LYS380     ddG=  4.80  (dG_res= -5.47, elec= -3.97, vdw= -1.56, solv=  0.06)
+    D:HIE317     ddG=  4.63  (dG_res= -4.82, elec= -3.38, vdw= -1.92, solv=  0.48)
+    B:HIE317     ddG=  4.57  (dG_res= -4.77, elec= -3.46, vdw= -1.81, solv=  0.50)
+    B:ARG382     ddG=  4.53  (dG_res= -6.18, elec= -3.15, vdw= -4.25, solv=  1.22)
+    D:ARG382     ddG=  4.43  (dG_res= -6.16, elec= -2.96, vdw= -4.36, solv=  1.16)
+    D:LYS354     ddG=  4.17  (dG_res= -6.55, elec= -3.61, vdw= -2.63, solv= -0.31)
+    B:GLN372     ddG=  4.16  (dG_res= -6.53, elec= -3.50, vdw= -4.27, solv=  1.24)
+    D:ASP390     ddG=  4.14  (dG_res= -6.28, elec= -3.22, vdw= -3.19, solv=  0.12)
+    D:GLU347     ddG=  3.76  (dG_res= -8.16, elec= -0.66, vdw= -6.64, solv= -0.86)
+    D:GLN372     ddG=  3.63  (dG_res= -6.03, elec= -3.61, vdw= -3.69, solv=  1.27)
+    B:CYS74      ddG=  3.62  (dG_res= -8.06, elec= -3.21, vdw= -4.14, solv= -0.70)
+    B:GLU347     ddG=  3.60  (dG_res= -7.92, elec= -0.40, vdw= -6.61, solv= -0.90)
+    B:ASP390     ddG=  3.51  (dG_res= -5.71, elec= -3.54, vdw= -2.30, solv=  0.14)
+    D:CYS74      ddG=  3.34  (dG_res= -7.93, elec= -3.25, vdw= -3.97, solv= -0.70)
+    D:ASN393     ddG=  3.24  (dG_res= -4.75, elec= -2.57, vdw= -3.56, solv=  1.38)
+    B:LEU223     ddG=  3.12  (dG_res= -4.33, elec=  0.02, vdw= -3.18, solv= -1.17)
+    D:LEU223     ddG=  2.97  (dG_res= -4.14, elec=  0.05, vdw= -2.98, solv= -1.21)
+    B:MET355     ddG=  2.74  (dG_res= -7.03, elec= -0.83, vdw= -5.43, solv= -0.77)
+    B:ASN393     ddG=  2.56  (dG_res= -4.13, elec= -2.80, vdw= -2.80, solv=  1.46)
+    D:MET355     ddG=  2.55  (dG_res= -6.68, elec= -0.82, vdw= -5.13, solv= -0.73)
+    B:LEU73      ddG=  2.41  (dG_res= -5.99, elec= -0.73, vdw= -4.55, solv= -0.72)
+    D:LEU73      ddG=  2.39  (dG_res= -6.13, elec= -0.74, vdw= -4.63, solv= -0.76)
+    D:GLU375     ddG=  2.24  (dG_res= -2.69, elec= -1.52, vdw= -0.97, solv= -0.21)
+    B:MET420     ddG=  2.20  (dG_res= -2.59, elec= -0.02, vdw= -2.06, solv= -0.51)
+    D:MET420     ddG=  2.15  (dG_res= -2.51, elec= -0.02, vdw= -1.98, solv= -0.51)
+    B:THR388     ddG=  2.13  (dG_res= -4.24, elec= -0.55, vdw= -3.13, solv= -0.56)
+    D:THR388     ddG=  2.04  (dG_res= -4.05, elec= -0.42, vdw= -3.04, solv= -0.59)
+
+  Correlation dG_res vs Ala-scan ddG (interface residues): r = -0.96
+
+=== Interface B-C  (7537 + 7908 atoms) ===
+  Eelec                  2.55 kcal/mol
+  Evdw                  -2.34 kcal/mol
+  dGsolv(AB-A-B)        -0.23 kcal/mol
+  dG(A-B) total         -0.02 kcal/mol
+  Buried ASA             48.7 Å2
+
+  Distance interface (< 7.0 Å): 4 residues in B, 5 in C
+    Eelec+Evdw between interface residues      2.07  of      0.22 (total ~0, % not meaningful)
+    dGsolv of interface residues              -0.23  of     -0.23 (total ~0, % not meaningful)
+    vdW alone between interface residues      -1.06  of     -2.34 (45 %)
+    dGsolv by atom type:  C: -0.7 (35 Å2)  O: +0.4 (14 Å2)
+
+  Energy interface (|dG_res| >= 0.5 kcal/mol): 7 residues
+    in both: 6   distance only: 3   energy only: 1   Jaccard = 0.60
+    energy-only residues (outside distance cutoff, mostly long-range electrostatics):
+      B:ARG435     dG=  -1.03  elec=  -0.90  dmin=  7.2 Å
+
+  Top 20 residue-residue interactions (kcal/mol)
+    res1         res2             elec      vdw    E_int  dmin  type
+    B:ASP67      C:ASP67          1.69    -0.62     1.07   4.9  long-range electrostatic
+    B:ASP67      C:GLU71          1.02    -0.05     0.96   6.5  long-range electrostatic
+    B:GLU71      C:ASP67          1.00    -0.05     0.95   6.7  long-range electrostatic
+    B:ARG443     C:ARG443         0.82    -0.08     0.74   6.8  long-range electrostatic
+    B:ASP67      C:ARG435        -0.65    -0.04    -0.69   7.5  long-range electrostatic
+    B:ARG435     C:ASP67         -0.64    -0.04    -0.68   7.5  long-range electrostatic
+    B:ARG443     C:GLU440        -0.62    -0.02    -0.64   7.8  long-range electrostatic
+    B:GLU440     C:ARG443        -0.60    -0.02    -0.61   8.0  long-range electrostatic
+    B:ARG435     C:GLU71         -0.51    -0.01    -0.52   9.0  long-range electrostatic
+    B:GLU71      C:ARG435        -0.49    -0.01    -0.50   9.2  long-range electrostatic
+    B:ARG443     C:GLU439        -0.48    -0.01    -0.49   9.7  long-range electrostatic
+    B:GLU71      C:GLU71          0.49    -0.01     0.48  10.3  long-range electrostatic
+    B:GLU439     C:ARG443        -0.45    -0.01    -0.46  10.2  long-range electrostatic
+    B:GLU439     C:ASP67          0.42    -0.01     0.41   9.6  long-range electrostatic
+    B:ASP67      C:GLU439         0.40    -0.01     0.39   9.8  long-range electrostatic
+    B:GLU439     C:GLU439         0.39    -0.00     0.39  11.6  long-range electrostatic
+    B:ARG435     C:ARG435         0.38    -0.01     0.37  10.7  long-range electrostatic
+    B:GLU440     C:GLU439         0.35    -0.00     0.34  12.3  long-range electrostatic
+    B:GLU439     C:GLU440         0.33    -0.00     0.33  12.5  long-range electrostatic
+    B:GLU439     C:ARG435        -0.32    -0.00    -0.33  13.0  long-range electrostatic
+
+  Ala-scan hot spots (ddG >= 2.0 kcal/mol):
+
+  Correlation dG_res vs Ala-scan ddG (interface residues): r = -1.00
+
+=== Summary (kcal/mol) ===
+pair       Eelec      Evdw    dGsolv        dG
+A-B       -22.88    -65.60     11.10    -77.38
+A-C      -124.91   -188.24    -11.82   -324.97
+A-D         2.47     -2.14     -0.17      0.15
+C-D       -27.73    -92.91     11.84   -108.80
+B-D      -126.45   -200.91    -15.44   -342.79
+B-C         2.55     -2.34     -0.23     -0.02

@@ -1,0 +1,21 @@
+res1	res2	elec	vdw	E_int	min_dist	type
+A:ASP67	D:ASP67	1.706	-0.549	1.157	4.953	long-range electrostatic
+A:ASP67	D:GLU71	0.921	-0.041	0.880	6.918	long-range electrostatic
+A:GLU71	D:ASP67	0.907	-0.039	0.868	6.953	long-range electrostatic
+A:ARG443	D:ARG443	0.768	-0.067	0.701	7.141	long-range electrostatic
+A:ARG435	D:ASP67	-0.640	-0.036	-0.677	7.696	long-range electrostatic
+A:GLU440	D:ARG443	-0.627	-0.019	-0.646	7.783	long-range electrostatic
+A:ASP67	D:ARG435	-0.608	-0.032	-0.641	7.909	long-range electrostatic
+A:ARG443	D:GLU440	-0.620	-0.018	-0.639	7.812	long-range electrostatic
+A:ARG435	D:GLU71	-0.470	-0.010	-0.481	9.470	long-range electrostatic
+A:ARG443	D:GLU439	-0.460	-0.009	-0.468	10.046	long-range electrostatic
+A:GLU71	D:ARG435	-0.458	-0.010	-0.468	9.618	long-range electrostatic
+A:GLU439	D:ARG443	-0.445	-0.008	-0.453	10.180	long-range electrostatic
+A:GLU71	D:GLU71	0.451	-0.004	0.447	10.793	long-range electrostatic
+A:GLU439	D:ASP67	0.421	-0.008	0.414	9.610	long-range electrostatic
+A:ASP67	D:GLU439	0.397	-0.006	0.391	9.905	long-range electrostatic
+A:GLU439	D:GLU439	0.384	-0.003	0.381	11.798	long-range electrostatic
+A:ARG435	D:ARG435	0.358	-0.005	0.353	11.102	long-range electrostatic
+A:GLU440	D:GLU439	0.343	-0.002	0.341	12.311	long-range electrostatic
+A:GLU439	D:GLU440	0.333	-0.002	0.331	12.538	long-range electrostatic
+A:ARG443	D:ASP67	-0.310	-0.003	-0.313	11.146	long-range electrostatic

@@ -1,0 +1,21 @@
+res1	res2	elec	vdw	E_int	min_dist	type
+B:GLU427	D:LYS348	-7.921	-0.816	-8.738	2.939	salt bridge; H-bond; hydrophobic/vdW contact
+B:LYS348	D:GLU427	-8.327	-0.210	-8.537	2.867	salt bridge; H-bond; hydrophobic/vdW contact
+B:GLU81	D:LYS348	-5.920	-0.991	-6.912	3.115	salt bridge; H-bond; hydrophobic/vdW contact
+B:LYS348	D:GLU81	-5.783	-1.062	-6.846	3.178	salt bridge; H-bond; hydrophobic/vdW contact
+B:ASP221	D:ARG385	-6.277	0.114	-6.163	2.769	salt bridge; H-bond
+B:ARG385	D:ASP221	-4.888	-0.894	-5.782	3.075	salt bridge; H-bond
+B:LYS321	D:ASP77	-4.936	-0.788	-5.723	3.301	salt bridge; H-bond
+B:ASP77	D:LYS321	-4.724	-0.786	-5.510	3.374	salt bridge; H-bond
+B:ASP79	D:LYS321	-3.132	-1.093	-4.225	3.262	salt bridge; hydrophobic/vdW contact
+B:ASP79	D:HIE317	-3.183	-0.973	-4.156	3.013	H-bond; hydrophobic/vdW contact
+B:HIE317	D:ASP79	-3.254	-0.842	-4.096	2.971	H-bond; hydrophobic/vdW contact
+B:GLU440	D:PHE69	-2.819	-1.253	-4.072	2.915	H-bond; hydrophobic/vdW contact
+B:PHE69	D:GLU440	-2.661	-1.242	-3.903	2.922	H-bond; hydrophobic/vdW contact
+B:ILE78	D:LYS348	-2.644	-1.240	-3.883	2.941	H-bond; hydrophobic/vdW contact
+B:LYS321	D:ASP79	-2.717	-1.044	-3.761	3.523	ion pair (4-7 Å); hydrophobic/vdW contact
+B:GLN372	D:ARG385	-2.336	-1.333	-3.669	2.771	H-bond; hydrophobic/vdW contact
+B:LYS348	D:ILE78	-2.112	-1.536	-3.648	3.075	H-bond; hydrophobic/vdW contact
+B:CYS74	D:ARG359	-3.162	-0.328	-3.490	2.703	H-bond; hydrophobic/vdW contact
+B:GLU440	D:THR68	-1.432	-1.963	-3.395	3.382	hydrophobic/vdW contact
+B:THR68	D:GLU440	-1.508	-1.862	-3.370	3.227	hydrophobic/vdW contact

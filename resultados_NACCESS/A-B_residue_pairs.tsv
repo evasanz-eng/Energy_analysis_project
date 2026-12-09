@@ -1,0 +1,21 @@
+res1	res2	elec	vdw	E_int	min_dist	type
+A:ARG442	B:ARG442	15.986	24.512	40.499	2.377	like-charge (repulsive); H-bond; hydrophobic/vdW contact
+A:ARG442	B:GLU461	-4.936	-1.991	-6.927	3.389	salt bridge; hydrophobic/vdW contact
+A:GLU461	B:ARG442	-3.965	-1.510	-5.475	3.715	salt bridge; hydrophobic/vdW contact
+A:ARG443	B:GLU439	-4.079	-0.667	-4.746	2.914	salt bridge
+A:GLU439	B:ARG443	-3.504	-1.085	-4.589	3.241	salt bridge
+A:GLU453	B:LYS465	-3.520	-0.892	-4.412	3.864	ion pair (4-7 Å)
+A:LYS465	B:GLU453	-3.119	-0.780	-3.899	4.185	ion pair (4-7 Å)
+A:ASP67	B:ARG443	-2.796	-0.997	-3.792	3.271	ion pair (4-7 Å)
+A:MET568	B:MET568	-2.673	-1.109	-3.782	2.786	H-bond; hydrophobic/vdW contact
+A:ARG443	B:ASP67	-2.645	-1.016	-3.661	3.336	ion pair (4-7 Å)
+A:GLU461	B:GLU461	4.647	-1.088	3.559	2.749	like-charge (repulsive); hydrophobic/vdW contact
+A:GLU439	B:GLU439	5.329	-1.878	3.451	3.211	like-charge (repulsive); hydrophobic/vdW contact
+A:LEU447	B:LYS465	-0.552	-1.882	-2.435	3.378	hydrophobic/vdW contact
+A:GLU439	B:ARG442	-1.522	-0.747	-2.270	3.830	ion pair (4-7 Å)
+A:LYS465	B:SER448	-0.252	-1.986	-2.239	2.932	H-bond; hydrophobic/vdW contact
+A:ARG449	B:ASP550	-1.257	-0.922	-2.179	3.681	ion pair (4-7 Å)
+A:ARG442	B:GLU439	-1.422	-0.647	-2.069	4.013	ion pair (4-7 Å)
+A:ARG449	B:LEU551	0.208	-2.245	-2.037	3.309	hydrophobic/vdW contact
+A:LYS465	B:LEU447	-0.244	-1.791	-2.035	3.882	hydrophobic/vdW contact
+A:ASN566	B:ARG569	-0.485	-1.495	-1.980	3.285	hydrophobic/vdW contact

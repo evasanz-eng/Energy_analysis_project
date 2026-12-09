@@ -1,0 +1,31 @@
+STEP 5 - sequence variants
+
+Wild type read from test2/summary_step2.tsv
+  A-B: dG =    -77.38 kcal/mol
+  A-C: dG =   -324.97 kcal/mol
+
+=== R486W  (Arg486 -> Trp, chains ABCD) ===
+  $ check_structure --non_interactive -i data/2VGB_protein.pdb -o resultados_step5/R486W.pdbqt --output_format pdbqt command_list --list mutateside --mut A:Arg486Trp,B:Arg486Trp,C:Arg486Trp,D:Arg486Trp; backbone --fix_atoms All --fix_chain none --add_caps none; amide --fix All; add_hydrogen --add_mode auto --add_charges CMIP
+  A-B: dG =    -78.09   wild type    -77.38   difference    -0.71 kcal/mol
+  A-C: dG =   -324.01   wild type   -324.97   difference    +0.96 kcal/mol
+
+=== K348N  (Lys348 -> Asn, chains ABCD) ===
+  $ check_structure --non_interactive -i data/2VGB_protein.pdb -o resultados_step5/K348N.pdbqt --output_format pdbqt command_list --list mutateside --mut A:Lys348Asn,B:Lys348Asn,C:Lys348Asn,D:Lys348Asn; backbone --fix_atoms All --fix_chain none --add_caps none; amide --fix All; add_hydrogen --add_mode auto --add_charges CMIP
+  A-B: dG =    -76.97   wild type    -77.38   difference    +0.41 kcal/mol
+  A-C: dG =   -279.56   wild type   -324.97   difference   +45.41 kcal/mol
+
+=== T384M  (Thr384 -> Met, chains ABCD) ===
+  $ check_structure --non_interactive -i data/2VGB_protein.pdb -o resultados_step5/T384M.pdbqt --output_format pdbqt command_list --list mutateside --mut A:Thr384Met,B:Thr384Met,C:Thr384Met,D:Thr384Met; backbone --fix_atoms All --fix_chain none --add_caps none; amide --fix All; add_hydrogen --add_mode auto --add_charges CMIP
+  A-B: dG =    -77.38   wild type    -77.38   difference    +0.00 kcal/mol
+  A-C: dG =   -330.29   wild type   -324.97   difference    -5.32 kcal/mol
+
+=== Summary (kcal/mol) ===
+variant    pair    dG mutant      dG wt  difference
+R486W      A-B        -78.09     -77.38       -0.71
+R486W      A-C       -324.01    -324.97       +0.96
+K348N      A-B        -76.97     -77.38       +0.41
+K348N      A-C       -279.56    -324.97      +45.41
+T384M      A-B        -77.38     -77.38       +0.00
+T384M      A-C       -330.29    -324.97       -5.32
+
+A positive difference means the variant destabilises the interface.
