@@ -2,33 +2,6 @@
 """
 STEP 2 - Interaction energy between protein chains.
 
-    dG(A-B) = dG_elec + dG_vdw + dG_solv(AB) - dG_solv(A) - dG_solv(B)
-
-Computes the three energy terms for every requested chain pair, decomposes them
-per residue, classifies the strongest residue-residue interactions, and compares
-the distance-based interface with an energy-based one.
-
-Usage
------
-    python step2_energy.py data/2vgb_amberff.pdbqt --vdw data/2vgb_amberff.vdwprm \\
-        --pairs A:B A:C A:D C:D B:D B:C --cutoff 7.0 \\
-        --vdw_heavy --asa naccess --naccess ../NACCESS/naccess --outdir results
-
-Input
------
-PDBQT with hydrogens, partial charges and force-field atom types, plus the
-matching vdW/solvation parameter file. Both come from Step 1.3 (either the
-GROMACS/amber99sb-ildn route via prepare_files_from_gromacs.py, or
-check_structure --add_charges CMIP with data/vdwprm).
-
-Output (in --outdir, one set per chain pair)
---------------------------------------------
-  <pair>_residues.tsv        per-residue Eelec, Evdw, dGsolv, dG, dASA, flags
-  <pair>_atoms_iface.tsv     per-atom terms for interface residues (input to Step 3)
-  <pair>_residue_pairs.tsv   strongest residue-residue interactions + type
-  <pair>_clashes.tsv         atom pairs with Evdw above the clash threshold
-  <pair>_energies.png        per-residue energy components
-  summary_step2.txt          totals, interface checks, interaction tables
 """
 import argparse
 import os
@@ -99,7 +72,6 @@ def short(res_id):
     return res_id.split(':', 1)[1]
 
 
-# --------------------------------------------------------------------------- plot
 def plot_components(df, pair, path):
     d = df[df.interface].copy()
     x = np.arange(len(d))
@@ -127,7 +99,7 @@ def plot_components(df, pair, path):
     plt.close(fig)
 
 
-# --------------------------------------------------------------------------- analysis
+# analysis
 def analyse_pair(at, c1, c2, args, log):
     pair = f'{c1}-{c2}'
     at1 = at[at.chain == c1]
@@ -163,7 +135,7 @@ def analyse_pair(at, c1, c2, args, log):
     log(f'  dG(A-B) total    {G_tot:10.2f} kcal/mol')
     log(f'  Buried ASA       {(atoms.asa_free - atoms.asa_complex).sum():10.1f} A2')
 
-    # ---- per-residue table
+    # per-residue table
     g = atoms.groupby('res_id', sort=False)
     res = el.residue_table(atoms).set_index('res_id')
     res['elec'] = g['elec'].sum()
@@ -176,7 +148,7 @@ def analyse_pair(at, c1, c2, args, log):
     res['interface'] = res['min_dist'] < args.cutoff
     res['energy_iface'] = res['total'].abs() >= args.ethr
 
-    # ---- does the distance-based interface capture the energy?
+    # does the distance-based interface capture the energy?
     i1 = res.index[res.interface & (res.chain == c1)]
     i2 = res.index[res.interface & (res.chain == c2)]
     e_if = en['res_elec'].loc[i1, i2].values.sum() + en['res_vdw'].loc[i1, i2].values.sum()
@@ -188,7 +160,7 @@ def analyse_pair(at, c1, c2, args, log):
     log(f'    dGsolv of interface residues          {s_if:9.2f}  of {G_solv:9.2f} '
         f'({100 * s_if / G_solv:.0f} %)')
 
-    # ---- distance vs energy criterion
+    # distance vs energy criterion
     D, E = set(res.index[res.interface]), set(res.index[res.energy_iface])
     log(f'\n  Energy interface (|dG_res| >= {args.ethr} kcal/mol): {len(E)} residues')
     log(f'    in both: {len(D & E)}   distance only: {len(D - E)}   energy only: {len(E - D)}'
@@ -199,7 +171,7 @@ def analyse_pair(at, c1, c2, args, log):
         for rid, r in far.head(10).iterrows():
             log(f'      {rid:12} dG={r.total:7.2f}  elec={r.elec:7.2f}  dmin={r.min_dist:5.1f} A')
 
-    # ---- strongest residue pairs
+    # strongest residue pairs
     pe = en['res_elec'].stack().rename('elec').to_frame()
     pe['vdw'] = en['res_vdw'].stack()
     pe['e_int'] = pe['elec'] + pe['vdw']
@@ -217,7 +189,7 @@ def analyse_pair(at, c1, c2, args, log):
         log(f'    {r.res1:12} {r.res2:12} {r.elec:8.2f} {r.vdw:8.2f} {r.E_int:8.2f} '
             f'{r.min_dist:5.1f}  {r.type}')
 
-    # ---- outputs
+    # outputs
     res_out = res.reset_index()[['chain', 'resnum', 'resname', 'res_id', 'min_dist', 'interface',
                                  'energy_iface', 'dASA', 'elec', 'vdw', 'solv', 'total']]
     res_out.to_csv(os.path.join(args.outdir, f'{pair}_residues.tsv'), sep='\t', index=False,

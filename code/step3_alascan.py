@@ -4,35 +4,6 @@ STEP 3 - Computational alanine scanning on the interface residues.
 
     ddG(X -> Ala) = - ( contribution of the side-chain atoms beyond CB )
 
-The mutant is not built. As the alanine side chain is contained in that of every
-other amino acid except glycine, it is enough to subtract the contribution of the
-atoms that disappear on substitution (everything beyond CB; CB and its hydrogens
-are kept, since alanine has them). Gly and Ala are excluded from the scan.
-
-A positive ddG means the mutation destabilises the complex, i.e. the residue
-contributes favourably to binding. The conventional hot-spot threshold is
-ddG >= 2 kcal/mol.
-
-The structure is not relaxed after the substitution, so this measures the direct
-enthalpic contribution of the side chain in its crystallographic position, not a
-full mutation free energy: absolute values overestimate experimental ones, while
-the ranking between residues is considerably more robust.
-
-Usage
------
-    python step3_alascan.py results --hot 2.0
-
-Input
------
-The output folder of Step 2. Reads <pair>_atoms_iface.tsv (per-atom terms for the
-interface residues) and <pair>_residues.tsv (per-residue totals).
-
-Output (in the same folder unless --outdir is given)
------------------------------------------------------
-  <pair>_alascan.tsv       per-residue ddG with its elec / vdw / solv breakdown
-  <pair>_alascan.png       bar chart, hot spots highlighted
-  <pair>_dG_vs_ddG.png     direct interaction energy vs alanine-scan ddG
-  summary_step3.txt        hot-spot tables and correlations
 """
 import argparse
 import glob
