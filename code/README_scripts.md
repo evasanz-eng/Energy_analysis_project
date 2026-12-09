@@ -1,6 +1,6 @@
-# LPKR / 2VGB — interface energy analysis: one script per step
+# LPKR / 2VGB — interface energy analysis:
 
-Each script does one step of the project statement and nothing else. They talk to
+Each script does one step of the project statement. They talk to
 each other through files, so you can re-run any single step without redoing the
 rest.
 
