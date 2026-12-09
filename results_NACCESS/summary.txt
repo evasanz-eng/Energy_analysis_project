@@ -5,7 +5,7 @@ Parameters: data/vdwprm  (10 atom types)   ASA method: naccess
   chain C: net charge  -2.17
   chain D: net charge  -2.18
 
-=== Interface A-B  (7908 + 7537 atoms) ===
+ Interface A-B  (7908 + 7537 atoms)
   WARNING: 7 atom pairs with Evdw > 2 kcal/mol (steric clashes, 48.0 kcal/mol uncapped)
     A:ARG442     NH2   B:ARG442     NH2   d=2.38 Å  Evdw=   24.6
     A:VAL570     O     B:ASN566     ND2   d=2.53 Å  Evdw=    6.0
@@ -81,7 +81,7 @@ Parameters: data/vdwprm  (10 atom types)   ASA method: naccess
 
   Correlation dG_res vs Ala-scan ddG (interface residues): r = -0.98
 
-=== Interface A-C  (7908 + 7908 atoms) ===
+Interface A-C  (7908 + 7908 atoms) 
   WARNING: 7 atom pairs with Evdw > 2 kcal/mol (steric clashes, 23.3 kcal/mol uncapped)
     A:GLN372     OE1   C:ARG385     N     d=2.50 Å  Evdw=    7.2
     A:TYR218     OH    C:ARG382     NH2   d=2.59 Å  Evdw=    4.4
@@ -194,7 +194,7 @@ Parameters: data/vdwprm  (10 atom types)   ASA method: naccess
 
   Correlation dG_res vs Ala-scan ddG (interface residues): r = -0.95
 
-=== Interface A-D  (7908 + 7847 atoms) ===
+ Interface A-D  (7908 + 7847 atoms) 
   Eelec                  2.47 kcal/mol
   Evdw                  -2.14 kcal/mol
   dGsolv(AB-A-B)        -0.17 kcal/mol
@@ -242,7 +242,7 @@ Parameters: data/vdwprm  (10 atom types)   ASA method: naccess
 
   Correlation dG_res vs Ala-scan ddG (interface residues): r = -1.00
 
-=== Interface C-D  (7908 + 7847 atoms) ===
+ Interface C-D  (7908 + 7847 atoms)
   WARNING: 10 atom pairs with Evdw > 2 kcal/mol (steric clashes, 29.2 kcal/mol uncapped)
     C:ARG442     NH2   D:ARG442     NH2   d=2.67 Å  Evdw=    4.8
     C:ASN566     ND2   D:VAL570     O     d=2.64 Å  Evdw=    3.3
@@ -319,7 +319,7 @@ Parameters: data/vdwprm  (10 atom types)   ASA method: naccess
 
   Correlation dG_res vs Ala-scan ddG (interface residues): r = -0.91
 
-=== Interface B-D  (7537 + 7847 atoms) ===
+ Interface B-D  (7537 + 7847 atoms) 
   WARNING: 4 atom pairs with Evdw > 2 kcal/mol (steric clashes, 9.0 kcal/mol uncapped)
     B:ARG385     NH2   D:GLY338     O     d=2.68 Å  Evdw=    2.5
     B:ARG359     NH1   D:CYS74      O     d=2.70 Å  Evdw=    2.3
@@ -430,7 +430,7 @@ Parameters: data/vdwprm  (10 atom types)   ASA method: naccess
 
   Correlation dG_res vs Ala-scan ddG (interface residues): r = -0.96
 
-=== Interface B-C  (7537 + 7908 atoms) ===
+ Interface B-C  (7537 + 7908 atoms) 
   Eelec                  2.55 kcal/mol
   Evdw                  -2.34 kcal/mol
   dGsolv(AB-A-B)        -0.23 kcal/mol
@@ -475,7 +475,7 @@ Parameters: data/vdwprm  (10 atom types)   ASA method: naccess
 
   Correlation dG_res vs Ala-scan ddG (interface residues): r = -1.00
 
-=== Summary (kcal/mol) ===
+ Summary (kcal/mol) 
 pair       Eelec      Evdw    dGsolv        dG
 A-B       -22.88    -65.60     11.10    -77.38
 A-C      -124.91   -188.24    -11.82   -324.97
