@@ -101,30 +101,3 @@ scanning is behaving.
 
 In `variants_summary.tsv`, a **positive** difference means the variant
 destabilises the interface.
-
-## Step 4: what was wrong with the figures and what was changed
-
-The three "footprint" figures (`10/11/12_*_huella.png`) used to come out wrong —
-`11_AC_huella.png` showed no red patch at all. Two separate causes, both fixed:
-
-1. **The surface was computed inside the tetramer.** Asking PyMOL for
-   `show surface, polymer and chain A` while the other chains are loaded makes it
-   carve out the volume the neighbouring chain occupies, so the interface region
-   came out as a flat grey plate instead of a patch. The script now copies the
-   chain into its own object (`cmd.create('solo', ...)`) and renders the surface
-   of that.
-2. **The camera.** The old code did `orient` on the patch and then a blind
-   `turn y, 180`. That turn is right for some interfaces and wrong for others,
-   and when the patch is elongated `orient` can leave it edge-on, which no 180°
-   turn fixes. The camera is now built explicitly: it looks along the interface
-   normal, taken as the vector from the partner chain's centre of mass to the
-   patch's centre of mass, with the clipping planes set by hand so the surface
-   is never cut.
-
-## Old files in this folder
-
-`step1_interface.py` (singular), the old combined `step2_energy.py` and
-`figuras_2vgb.pml` are superseded by the set above and can be deleted.
-`interfaces_2vgb.pml` is still useful — it is the distance scan that justifies
-the 7 Å cutoff. `2vgb_setup_completo.ipynb` is the notebook that documents the
-structure preparation.
