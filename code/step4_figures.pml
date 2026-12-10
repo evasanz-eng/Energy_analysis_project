@@ -1,30 +1,29 @@
-# ===========================================================================
-#  Figuras de las interfaces de 2VGB  (Paso 1.1 visual y Paso 4)
+# 
+#  Figures of the 2VGB interfaces (Step 1.1 visual and Step 4)
 #
-#  Uso:   File > Run Script...   (STEP 4 del enunciado)     o bien, en la linea de comandos de PyMOL:
+#  Usage:   File > Run Script...   (STEP 4 of the assignment)     or in the PyMOL command line:
 #           cd C:/Users/Ariadna Abad/Documents/LPKR_energy
-#           @figuras_2vgb.pml
+#           @figures_2vgb.pml
 #
-#  Genera en la carpeta figuras/ :
-#     00_tetramero.png            vision general con las 3 interfaces distintas
-#     01_AB.png ... 06_CD.png     una por par de cadenas, las dos cadenas enteras
-#     07_AB_detalle.png ...       primer plano de cada interfaz distinta
-#     10_AB_superficie.png ...    el companero encajado en la superficie
-#     10_AB_huella.png ...        la huella que deja, sin el companero
+#  Generates in the figures/ folder:
+#     00_tetramere.png            overview showing the 3 different interfaces
+#     01_AB.png ... 06_CD.png     one per chain pair, both complete chains
+#     07_AB_details.png ...       close-up of each distinct interface
+#     10_AB_surface.png ...    the partner fitted into the surface
+#     10_AB_footprint.png ...        the footprint it leaves, without the partner
 #
-#  El trazado (ray) de cada imagen tarda unos segundos. Son 16 figuras:
-#  cuenta un par de minutos en total.
-# ===========================================================================
+#  Rendering (ray) each image takes a few seconds. There are 16 figures:
+#  allow a couple of minutes in total.
 
 fetch 2vgb, async=0
 remove solvent
 
-# --- estilo general ---------------------------------------------------------
+# general style 
 bg_color white
 set ray_opaque_background, 1
 set antialias, 2
 set ray_shadows, 0
-# si la camara corta la superficie, relleno gris en vez de negro
+# if the camera cuts through the surface, fill with grey instead of black
 set ray_interior_color, grey70
 set specular, 0.15
 set cartoon_transparency, 0.6
@@ -37,142 +36,206 @@ python
 import numpy as np
 import os
 
-CUT = 7.0                      # <<< cutoff elegido tras el barrido de distancias
-ANCHO, ALTO = 1600, 1200       # resolucion de las figuras
+CUT = 7.0                      # cutoff selected after the distance sweep
+WIDTH, HEIGHT = 1600, 1200     # image resolution
 
-COL_CADENA = {'A': 'grey70', 'B': 'skyblue', 'C': 'salmon', 'D': 'palegreen'}
+CHAIN_COLORS = {
+    'A': 'grey70',
+    'B': 'skyblue',
+    'C': 'salmon',
+    'D': 'palegreen'
+}
 
-# los 3 pares distintos por simetria D2, y sus equivalentes
-PARES = [('A', 'B'), ('A', 'C'), ('A', 'D'),
-         ('C', 'D'), ('B', 'D'), ('B', 'C')]
-DISTINTOS = [('A', 'B'), ('A', 'C'), ('A', 'D')]
-COL_IFACE = {('A', 'B'): 'orange', ('A', 'C'): 'red',     ('A', 'D'): 'purple',
-             ('C', 'D'): 'orange', ('B', 'D'): 'red',     ('B', 'C'): 'purple'}
+# The 3 distinct pairs due to D2 symmetry, and their equivalents
+CHAIN_PAIRS = [('A', 'B'), ('A', 'C'), ('A', 'D'),
+               ('C', 'D'), ('B', 'D'), ('B', 'C')]
 
-os.makedirs('figuras', exist_ok=True)
+DISTINCT_PAIRS = [('A', 'B'), ('A', 'C'), ('A', 'D')]
 
-# --- selecciones de interfaz -----------------------------------------------
-def crear_selecciones(cut):
-    for a, b in PARES:
-        for x, y in ((a, b), (b, a)):
-            cmd.select(f'if_{x}{y}',
-                       f'byres (polymer and chain {x} and not hydro '
-                       f'within {cut} of (polymer and chain {y} and not hydro))')
+INTERFACE_COLORS = {
+    ('A', 'B'): 'orange',
+    ('A', 'C'): 'red',
+    ('A', 'D'): 'purple',
+    ('C', 'D'): 'orange',
+    ('B', 'D'): 'red',
+    ('B', 'C'): 'purple'
+}
+
+os.makedirs('figures', exist_ok=True)
+
+# interface selections 
+def create_selections(cut):
+    for chain_a, chain_b in CHAIN_PAIRS:
+        for x, y in ((chain_a, chain_b), (chain_b, chain_a)):
+            cmd.select(
+                f'if_{x}{y}',
+                f'byres (polymer and chain {x} and not hydro '
+                f'within {cut} of (polymer and chain {y} and not hydro))'
+            )
     cmd.deselect()
 
-crear_selecciones(CUT)
+
+create_selections(CUT)
 
 print('')
-print(f'Residuos de interfaz a {CUT} A')
-for a, b in PARES:
-    n1 = cmd.count_atoms(f'if_{a}{b} and name CA')
-    n2 = cmd.count_atoms(f'if_{b}{a} and name CA')
-    print(f'  {a}-{b}:  {n1:3d} en {a}  +  {n2:3d} en {b}')
+print(f'Interface residues at {CUT} A')
+
+for chain_a, chain_b in CHAIN_PAIRS:
+    count_a = cmd.count_atoms(f'if_{chain_a}{chain_b} and name CA')
+    count_b = cmd.count_atoms(f'if_{chain_b}{chain_a} and name CA')
+    print(f'  {chain_a}-{chain_b}:  {count_a:3d} in {chain_a}  +  {count_b:3d} in {chain_b}')
+
 print('')
 
-def base():
-    """Vista limpia: todo el tetramero en cartoon, ligandos como referencia."""
+
+def base_view():
+    """Clean view: the entire tetramer in cartoon, ligands as reference."""
     cmd.hide('everything')
     cmd.show('cartoon', 'polymer')
-    for ch, col in COL_CADENA.items():
-        cmd.color(col, f'chain {ch}')
+
+    for chain, color in CHAIN_COLORS.items():
+        cmd.color(color, f'chain {chain}')
+
     cmd.show('sticks', 'not polymer')
     cmd.color('yellow', 'not polymer')
 
-def guardar(nombre):
-    cmd.ray(ANCHO, ALTO)
-    cmd.png(f'figuras/{nombre}.png', dpi=300)
-    print(f'  guardada  figuras/{nombre}.png')
 
-# --- 00. vision general del tetramero ---------------------------------------
-print('Generando figuras...')
-base()
-for par in DISTINTOS:
-    a, b = par
-    cmd.show('sticks', f'(if_{a}{b} or if_{b}{a}) and sidechain')
-    cmd.color(COL_IFACE[par], f'if_{a}{b} or if_{b}{a}')
+def save_image(filename):
+    cmd.ray(WIDTH, HEIGHT)
+    cmd.png(f'figures/{filename}.png', dpi=300)
+    print(f'  saved  figures/{filename}.png')
+
+
+#00. overall view of the tetramer
+print('Generating figures...')
+
+base_view()
+
+for pair in DISTINCT_PAIRS:
+    chain_a, chain_b = pair
+    cmd.show('sticks', f'(if_{chain_a}{chain_b} or if_{chain_b}{chain_a}) and sidechain')
+    cmd.color(INTERFACE_COLORS[pair], f'if_{chain_a}{chain_b} or if_{chain_b}{chain_a}')
+
 cmd.orient('polymer')
-guardar('00_tetramero')
+save_image('00_tetramere')
 
-# --- 01-06. una figura por par de cadenas -----------------------------------
-for i, (a, b) in enumerate(PARES, start=1):
+
+# 01-06. one figure per chain pair 
+for i, (chain_a, chain_b) in enumerate(CHAIN_PAIRS, start=1):
     cmd.hide('everything')
-    cmd.show('cartoon', f'polymer and chain {a}+{b}')
-    cmd.color(COL_CADENA[a], f'chain {a}')
-    cmd.color(COL_CADENA[b], f'chain {b}')
-    cmd.show('sticks', f'(if_{a}{b} or if_{b}{a}) and sidechain')
-    cmd.color(COL_IFACE[(a, b)], f'if_{a}{b} or if_{b}{a}')
-    cmd.orient(f'polymer and chain {a}+{b}')
-    guardar(f'{i:02d}_{a}{b}')
+    cmd.show('cartoon', f'polymer and chain {chain_a}+{chain_b}')
+    cmd.color(CHAIN_COLORS[chain_a], f'chain {chain_a}')
+    cmd.color(CHAIN_COLORS[chain_b], f'chain {chain_b}')
+    cmd.show('sticks', f'(if_{chain_a}{chain_b} or if_{chain_b}{chain_a}) and sidechain')
+    cmd.color(INTERFACE_COLORS[(chain_a, chain_b)],
+              f'if_{chain_a}{chain_b} or if_{chain_b}{chain_a}')
+    cmd.orient(f'polymer and chain {chain_a}+{chain_b}')
+    save_image(f'{i:02d}_{chain_a}{chain_b}')
 
-# --- 07-09. primer plano de cada interfaz distinta --------------------------
-for i, (a, b) in enumerate(DISTINTOS, start=7):
+
+# 07-09. close-up of each distinct interface
+for i, (chain_a, chain_b) in enumerate(DISTINCT_PAIRS, start=7):
     cmd.hide('everything')
-    cmd.show('cartoon', f'polymer and chain {a}+{b}')
-    cmd.color(COL_CADENA[a], f'chain {a}')
-    cmd.color(COL_CADENA[b], f'chain {b}')
-    cmd.show('sticks', f'(if_{a}{b} or if_{b}{a}) and sidechain')
-    cmd.color(COL_IFACE[(a, b)], f'if_{a}{b} or if_{b}{a}')
-    cmd.orient(f'if_{a}{b} or if_{b}{a}')
-    cmd.zoom(f'if_{a}{b} or if_{b}{a}', 8)
-    guardar(f'{i:02d}_{a}{b}_detalle')
+    cmd.show('cartoon', f'polymer and chain {chain_a}+{chain_b}')
+    cmd.color(CHAIN_COLORS[chain_a], f'chain {chain_a}')
+    cmd.color(CHAIN_COLORS[chain_b], f'chain {chain_b}')
+    cmd.show('sticks', f'(if_{chain_a}{chain_b} or if_{chain_b}{chain_a}) and sidechain')
+    cmd.color(INTERFACE_COLORS[(chain_a, chain_b)],
+              f'if_{chain_a}{chain_b} or if_{chain_b}{chain_a}')
+    cmd.orient(f'if_{chain_a}{chain_b} or if_{chain_b}{chain_a}')
+    cmd.zoom(f'if_{chain_a}{chain_b} or if_{chain_b}{chain_a}', 8)
+    save_image(f'{i:02d}_{chain_a}{chain_b}_details')
 
-# --- 10-12. superficie de contacto ------------------------------------------
-# La cadena en superficie opaca, con el parche de interfaz coloreado: es la
-# figura que mejor transmite cuanta superficie se entierra al asociarse.
+
+# 10-12. contact surface 
+# The chain shown as an opaque surface, with the interface patch colored:
+# this is the figure that best conveys how much surface is buried upon association.
 #
-# Dos cosas que hay que hacer bien aqui, y que costaron un par de intentos:
+# Two things that need to be done correctly here, and which took a couple
+# of attempts:
 #
-#  1) La superficie se calcula sobre un objeto que contenga SOLO esa cadena.
-#     Si se pide sobre una seleccion dentro del tetramero, PyMOL excava el
-#     hueco que deja la cadena vecina y en pantalla se ve un plano liso gris
-#     en lugar del parche.
-#  2) La camara se construye a mano mirando por la normal de la interfaz (del
-#     centro de la cadena companera hacia el parche). Un 'orient' sobre el
-#     parche mas un 'turn y,180' a ciegas deja unas interfaces de cara y otras
-#     de canto, segun como caiga el eje principal del parche.
-def mirar_parche(sel_parche, sel_cadena, sel_companera):
-    """Situa la camara mirando el parche de frente, desde fuera de la interfaz."""
-    c = np.array(cmd.centerofmass(sel_cadena))
-    p = np.array(cmd.centerofmass(sel_parche))
-    n = p - np.array(cmd.centerofmass(sel_companera))   # normal de la interfaz
-    n /= np.linalg.norm(n)
-    aux = np.array([0., 0., 1.]) if abs(n[2]) < 0.9 else np.array([1., 0., 0.])
-    u = np.cross(aux, n); u /= np.linalg.norm(u)
-    w = np.cross(n, u)
-    R = np.vstack([u, w, -n])        # tercera fila = -n  =>  el parche, de cara
-    r = float(np.linalg.norm(cmd.get_coords(sel_cadena) - c, axis=1).max())
-    d = 2.6 * r
-    cmd.set_view(list(R.flatten()) + [0., 0., -d] + list(c) + [d - 1.6*r, d + 1.6*r, 0.])
-    cmd.zoom(sel_cadena, 3, complete=1)      # encuadra sin cambiar la direccion
-    v = list(cmd.get_view())                 # y los planos de recorte, a mano:
-    dist = -v[11]                            # si no, la camara corta la superficie
-    v[15], v[16] = max(1.0, dist - 1.8*r), dist + 1.8*r
-    cmd.set_view(v)
+#  1) The surface is calculated on an object containing ONLY that chain.
+#     If it is requested on a selection within the tetramer, PyMOL carves out
+#     the gap left by the neighbouring chain, and a smooth grey plane is
+#     displayed on screen instead of the patch.
+#
+#  2) The camera is manually positioned looking along the interface normal
+#     (from the centre of the partner chain towards the patch). An 'orient'
+#     on the patch followed by a blind 'turn y,180' leaves some interfaces
+#     facing the camera and others viewed edge-on, depending on how the
+#     patch's principal axis is oriented.
+
+def view_interface_patch(patch_selection, chain_selection, partner_selection):
+    """Position the camera looking directly at the patch from outside the interface."""
+    chain_center = np.array(cmd.centerofmass(chain_selection))
+    patch_center = np.array(cmd.centerofmass(patch_selection))
+    normal = patch_center - np.array(cmd.centerofmass(partner_selection))
+    normal /= np.linalg.norm(normal)
+
+    auxiliary = np.array([0., 0., 1.]) if abs(normal[2]) < 0.9 else np.array([1., 0., 0.])
+    u = np.cross(auxiliary, normal)
+    u /= np.linalg.norm(u)
+    w = np.cross(normal, u)
+
+    rotation_matrix = np.vstack([u, w, -normal])  # third row = -normal => patch faces the camera
+
+    radius = float(np.linalg.norm(cmd.get_coords(chain_selection) - chain_center, axis=1).max())
+    distance = 2.6 * radius
+
+    cmd.set_view(list(rotation_matrix.flatten()) + [0., 0., -distance] + list(chain_center) + [distance - 1.6*radius, distance + 1.6*radius, 0.])
+    cmd.zoom(chain_selection, 3, complete=1)      # frame the chain without changing the direction
+
+    view = list(cmd.get_view())                   # manually adjust the clipping planes:
+    camera_distance = -view[11]                   # otherwise, the camera cuts through the surface
+
+    view[15], view[16] = max(1.0, camera_distance - 1.8*radius), camera_distance + 1.8*radius
+    cmd.set_view(view)
+
 
 cmd.set('ray_interior_color', 'grey70')
-for i, (a, b) in enumerate(DISTINTOS, start=10):
+
+for i, (chain_a, chain_b) in enumerate(DISTINCT_PAIRS, start=10):
     cmd.hide('everything')
     cmd.delete('solo')
-    cmd.create('solo', f'polymer and chain {a}')
+    cmd.create('solo', f'polymer and chain {chain_a}')
     cmd.show('surface', 'solo')
     cmd.color('grey80', 'solo')
-    resis = sorted({at.resi for at in cmd.get_model(f'if_{a}{b} and name CA').atom})
-    cmd.color(COL_IFACE[(a, b)], 'solo and (' + ' or '.join(f'resi {r}' for r in resis) + ')')
-    cmd.show('cartoon', f'2vgb and polymer and chain {b}')
-    cmd.color(COL_CADENA[b], f'2vgb and chain {b}')
+
+    interface_residues = sorted({
+        atom.resi
+        for atom in cmd.get_model(f'if_{chain_a}{chain_b} and name CA').atom
+    })
+
+    cmd.color(
+        INTERFACE_COLORS[(chain_a, chain_b)],
+        'solo and (' + ' or '.join(f'resi {residue}' for residue in interface_residues) + ')'
+    )
+
+    cmd.show('cartoon', f'2vgb and polymer and chain {chain_b}')
+    cmd.color(CHAIN_COLORS[chain_b], f'2vgb and chain {chain_b}')
     cmd.set('cartoon_transparency', 0.7)
-    mirar_parche(f'if_{a}{b}', f'polymer and chain {a}', f'polymer and chain {b}')
-    guardar(f'{i:02d}_{a}{b}_superficie')
-    # misma vista sin la cadena companera: la "huella" que deja al asociarse
-    cmd.hide('cartoon', f'2vgb and chain {b}')
-    guardar(f'{i:02d}_{a}{b}_huella')
+
+    view_interface_patch(
+        f'if_{chain_a}{chain_b}',
+        f'polymer and chain {chain_a}',
+        f'polymer and chain {chain_b}'
+    )
+
+    save_image(f'{i:02d}_{chain_a}{chain_b}_surface')
+
+    # Same view without the partner chain: the "footprint" it leaves upon association
+    cmd.hide('cartoon', f'2vgb and chain {chain_b}')
+    save_image(f'{i:02d}_{chain_a}{chain_b}_footprint')
+
+
 cmd.delete('solo')
 
 cmd.set('cartoon_transparency', 0.6)
-base()
+base_view()
 cmd.orient('polymer')
+
 print('')
-print('Listo. Las figuras estan en la carpeta  figuras/')
+print('Done. The figures are in the figures/ folder.')
 print('')
+
 python end
