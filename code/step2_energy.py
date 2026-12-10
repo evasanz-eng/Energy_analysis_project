@@ -25,7 +25,7 @@ ACID = {'ASP': {'OD1', 'OD2'}, 'GLU': {'OE1', 'OE2'}}
 BASE = {'LYS': {'NZ'}, 'ARG': {'NE', 'NH1', 'NH2'}, 'HIP': {'ND1', 'NE2'}}
 
 
-# --------------------------------------------------------------------------- helpers
+# helper functions
 def min_dist_to_partner(at1, at2):
     """Minimum heavy-atom distance from each residue of at1 to any heavy atom of at2."""
     h1, h2 = at1[~at1.is_h], at2[~at2.is_h]
