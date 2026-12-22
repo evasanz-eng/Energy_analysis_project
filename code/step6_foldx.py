@@ -142,8 +142,10 @@ def main():
         log('\nRepairPDB (this takes a long time on a tetramer)')
         import shutil
         shutil.copy(args.pdb, os.path.join(out, os.path.basename(args.pdb)))
-        run([args.foldx, '--command=RepairPDB', f'--pdb={os.path.basename(args.pdb)}',
-             f'--output-dir={out}'], cwd=out, log=log)
+        # FoldX 5 rejects an absolute Windows --output-dir with spaces in it, and
+        # it writes into the working directory anyway, which is already `out`.
+        run([args.foldx, '--command=RepairPDB', f'--pdb={os.path.basename(args.pdb)}'],
+            cwd=out, log=log)
         if not os.path.exists(repaired):
             sys.exit(f'RepairPDB produced no {repaired}; check the log above.')
     rep_name = os.path.basename(repaired)
@@ -154,7 +156,7 @@ def main():
     for grp in args.pairs:
         tag = grp.replace(',', '-')
         run([args.foldx, '--command=AnalyseComplex', f'--pdb={rep_name}',
-             f'--analyseComplexChains={grp}', f'--output-dir={out}'], cwd=out, log=log)
+             f'--analyseComplexChains={grp}'], cwd=out, log=log)
         cands = sorted(glob.glob(os.path.join(out, f'*Interaction_{os.path.splitext(rep_name)[0]}*.fxout')))
         if not cands:
             log(f'  !! no Interaction .fxout for {tag}')
@@ -216,8 +218,7 @@ def main():
                 log(f'  {tag}: could not read the residue ids, skipped')
                 continue
             run([args.foldx, '--command=PositionScan', f'--pdb={rep_name}',
-                 '--positions=' + ','.join(p[2] for p in pos),
-                 f'--output-dir={out}'], cwd=out, log=log)
+                 '--positions=' + ','.join(p[2] for p in pos)], cwd=out, log=log)
             scan = sorted(glob.glob(os.path.join(out, 'PS_*scanning_output.txt')))
             if not scan:
                 log(f'  !! no PositionScan output for {tag}')

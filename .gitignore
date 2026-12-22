@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 *.pyo
 .ipynb_checkpoints/
+
+# FoldX: ficheros propios del programa, con licencia. No se suben.
+results_foldx/rotabase.txt
+results_foldx/molecules/
+results_foldx/*.fxout.tmp
