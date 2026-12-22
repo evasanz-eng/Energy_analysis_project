@@ -6,6 +6,7 @@ rest.
 
 ```
 step1_interfaces.py   Step 1  interface detection      -> interface_7.0.tsv, 2VGB_protein.pdb
+step1b_cutoff_scan.py Step 1b distance cutoff scan  -> cutoff_scan.tsv, cutoff_scan.png
 step2_energy.py       Step 2  interaction energy       -> summary_step2.tsv, *_atoms_iface.tsv
 step3_alascan.py      Step 3  alanine scanning         -> *_alascan.tsv, *.png
 step4_figures.pml     Step 4  PyMOL figures            -> figuras/*.png

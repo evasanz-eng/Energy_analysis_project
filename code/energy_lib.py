@@ -77,11 +77,12 @@ def read_pdbqt(path, params, vdw_heavy_only = False):
     at['element'] = at['name'].str.lstrip('0123456789').str[0]
     at['is_h'] = at['element'] == 'H'
     if vdw_heavy_only:
-        """ United-atom treatment: Hydrogens do not contribute to the van der Waals term ($A = C = 0$), 
-        but they retain their partial charges for the electrostatic calculation. 
-        This is necessary because add_hydrogen places hydrogens residue by residue without accounting for neighboring chains, 
-        leading to unphysical H-H steric clashes at interfaces.
-        at.loc[at['is_h'], ['A', 'C']] = 0.0 """
+        # United-atom treatment: hydrogens contribute no van der Waals (A = C = 0)
+        # but keep their partial charges for electrostatics. add_hydrogen places
+        # hydrogens residue by residue, blind to the neighbouring chain, which
+        # otherwise produces unphysical H-H clashes at the interface.
+        at.loc[at['is_h'], ['A', 'C']] = 0.0
+
     at['res_id'] = at['chain'] + ':' + at['resname'] + at['resnum'].astype(str) + at['icode']
     return at
 

@@ -1,0 +1,12 @@
+# Normaliza los finales de linea: en el repo siempre LF.
+# Sin esto, cada una ve los ficheros de las demas como modificados.
+* text=auto eol=lf
+
+# Binarios: que git no los toque.
+*.png binary
+*.pdf binary
+
+# Ficheros de estructura: se dejan tal cual, son grandes y no se diffean.
+*.pdb -text
+*.pdbqt -text
+*.cif -text
