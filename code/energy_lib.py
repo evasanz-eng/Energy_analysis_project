@@ -33,11 +33,11 @@ ALA_ATOMS = {'N', 'CA', 'C', 'O', 'OXT', 'CB', 'H', 'H1', 'H2', 'H3', 'HA',
              'HB', 'HB1', 'HB2', 'HB3'}
 
 
-# --------------------------------------------------------------------------- parameters
+# Parameters
 def read_vdw_params(path):
-    """Read a CMIP-style vdwprm file -> DataFrame indexed by atom type
+    """ Read a CMIP-style vdwprm file -> DataFrame indexed by atom type
     with columns eps, sig, mass, fsrf. Comment lines (#) and lines whose
-    numeric columns cannot be read (e.g. a header) are skipped."""
+    numeric columns cannot be read (e.g. a header) are skipped. """
     rows = {}
     with open(path) as fh:
         for line in fh:
@@ -48,14 +48,14 @@ def read_vdw_params(path):
                 rows[f[0]] = [float(x) for x in f[1:5]]
             except (ValueError, IndexError):
                 continue  # header or malformed line
-    return pd.DataFrame.from_dict(rows, orient='index', columns=['eps', 'sig', 'mass', 'fsrf'])
+    return pd.DataFrame.from_dict(rows, orient = 'index', columns = ['eps', 'sig', 'mass', 'fsrf'])
 
 
-# --------------------------------------------------------------------------- structure
-def read_pdbqt(path, params, vdw_heavy_only=False):
-    """Read ATOM/HETATM records of a PDBQT file (charges + atom types from biobb,
+# Structure
+def read_pdbqt(path, params, vdw_heavy_only = False):
+    """ Read ATOM/HETATM records of a PDBQT file (charges + atom types from biobb,
     CMIP settings). Returns a DataFrame with one row per atom, including the
-    Good-Hope atomic coefficients A, C and the solvation factor fsrf."""
+    Good-Hope atomic coefficients A, C and the solvation factor fsrf. """
     recs = []
     with open(path) as fh:
         for line in fh:
@@ -65,7 +65,7 @@ def read_pdbqt(path, params, vdw_heavy_only=False):
                          int(line[22:26]), line[26].strip(),
                          float(line[30:38]), float(line[38:46]), float(line[46:54]),
                          float(line[66:76]), line[76:].strip()))
-    at = pd.DataFrame(recs, columns=['name', 'resname', 'chain', 'resnum', 'icode',
+    at = pd.DataFrame(recs, columns = ['name', 'resname', 'chain', 'resnum', 'icode',
                                      'x', 'y', 'z', 'charge', 'type'])
     missing = set(at['type']) - set(params.index)
     if missing:
@@ -77,60 +77,58 @@ def read_pdbqt(path, params, vdw_heavy_only=False):
     at['element'] = at['name'].str.lstrip('0123456789').str[0]
     at['is_h'] = at['element'] == 'H'
     if vdw_heavy_only:
-        # Tratamiento de atomo unido: los hidrogenos no contribuyen al termino de
-        # van der Waals (A = C = 0), pero conservan su carga para la electrostatica.
-        # Necesario porque add_hydrogen coloca los H residuo a residuo, sin ver la
-        # cadena vecina, y en las interfaces aparecen solapamientos H-H imposibles.
-        at.loc[at['is_h'], ['A', 'C']] = 0.0
+        """ United-atom treatment: Hydrogens do not contribute to the van der Waals term ($A = C = 0$), 
+        but they retain their partial charges for the electrostatic calculation. 
+        This is necessary because add_hydrogen places hydrogens residue by residue without accounting for neighboring chains, 
+        leading to unphysical H-H steric clashes at interfaces.
+        at.loc[at['is_h'], ['A', 'C']] = 0.0 """
     at['res_id'] = at['chain'] + ':' + at['resname'] + at['resnum'].astype(str) + at['icode']
     return at
 
 
 def residue_table(at):
-    """Unique residues in file order (chain, resnum, icode, resname, res_id)."""
+    """ Unique residues in file order (chain, resnum, icode, resname, res_id). """
     return at.drop_duplicates('res_id')[['chain', 'resnum', 'icode', 'resname', 'res_id']] \
              .reset_index(drop=True)
 
 
-# --------------------------------------------------------------------------- energy terms
+# Energy terms
 def mehler_solmajer(r):
-    """Mehler-Solmajer distance-dependent relative dielectric constant.
+    """ Mehler-Solmajer distance-dependent relative dielectric constant.
     eps(r) = 86.9525 / (1 + 7.7839 exp(-0.3153 r)) - 8.5525
     (eps -> ~1.35 at r=0 and -> 78.4 at long distance)."""
     return 86.9525 / (1.0 + 7.7839 * np.exp(-0.3153 * r)) - 8.5525
 
 
 def elec_energy(qi, qj, r):
-    """Coulomb energy with M-S dielectric (kcal/mol). Arrays broadcast."""
+    """ Coulomb energy with M-S dielectric (kcal/mol). Arrays broadcast. """
     return COULOMB * qi * qj / (mehler_solmajer(r) * r)
 
 
 def vdw_energy(Ai, Aj, Ci, Cj, r):
-    """Lennard-Jones energy using Good-Hope atomic coefficients (kcal/mol).
+    """ Lennard-Jones energy using Good-Hope atomic coefficients (kcal/mol).
     Equivalent to 4 eps_ij[(sig_ij/r)^12 - (sig_ij/r)^6] with
-    eps_ij = sqrt(eps_i eps_j), sig_ij = sqrt(sig_i sig_j)."""
+    eps_ij = sqrt(eps_i eps_j), sig_ij = sqrt(sig_i sig_j). """
     r6 = r ** 6
     return Ai * Aj / (r6 * r6) - Ci * Cj / r6
 
 
 def _onehot(codes, n):
-    return sparse.csr_matrix((np.ones(len(codes)), (np.arange(len(codes)), codes)),
-                             shape=(len(codes), n))
+    return sparse.csr_matrix((np.ones(len(codes)), (np.arange(len(codes)), codes)), shape = (len(codes), n))
 
 
-def interchain_energies(at1, at2, chunk=1500, vdw_cap=None, clash_thr=2.0):
-    """All-pairs electrostatic and vdW energies between two atom sets.
+def interchain_energies(at1, at2, chunk = 1500, vdw_cap = None, clash_thr = 2.0):
+    """ All-pairs electrostatic and vdW energies between two atom sets.
 
-    vdw_cap   : if set, each atom-pair vdW energy is limited to this value (kcal/mol).
+    vdw_cap: if set, each atom-pair vdW energy is limited to this value (kcal/mol).
                 Used to damp artefactual clashes of modelled hydrogens.
-    clash_thr : atom pairs with (uncapped) Evdw above this value are reported.
+    clash_thr: atom pairs with (uncapped) Evdw above this value are reported.
 
     Returns dict with
-      elec1, vdw1 : per-atom energies of set 1 with the whole set 2  (len(at1))
-      elec2, vdw2 : per-atom energies of set 2 with the whole set 1  (len(at2))
-      res_elec, res_vdw : residue x residue matrices (DataFrames)
-      clashes     : DataFrame of atom pairs with Evdw > clash_thr
-    """
+      elec1, vdw1: per-atom energies of set 1 with the whole set 2 (len(at1))
+      elec2, vdw2: per-atom energies of set 2 with the whole set 1 (len(at2))
+      res_elec, res_vdw: residue x residue matrices (DataFrames)
+      clashes: DataFrame of atom pairs with Evdw > clash_thr """
     x1 = at1[['x', 'y', 'z']].values
     x2 = at2[['x', 'y', 'z']].values
     q1, q2 = at1['charge'].values, at2['charge'].values
@@ -165,33 +163,33 @@ def interchain_energies(at1, at2, chunk=1500, vdw_cap=None, clash_thr=2.0):
         res_e += R1 @ (R2.T @ E.T).T
         res_v += R1 @ (R2.T @ V.T).T
 
-    out['res_elec'] = pd.DataFrame(res_e, index=r1_names, columns=r2_names)
-    out['res_vdw'] = pd.DataFrame(res_v, index=r1_names, columns=r2_names)
-    out['clashes'] = pd.DataFrame(clashes, columns=['res1', 'atom1', 'res2', 'atom2', 'dist', 'Evdw']) \
-                       .sort_values('Evdw', ascending=False, ignore_index=True)
+    out['res_elec'] = pd.DataFrame(res_e, index = r1_names, columns = r2_names)
+    out['res_vdw'] = pd.DataFrame(res_v, index = r1_names, columns = r2_names)
+    out['clashes'] = pd.DataFrame(clashes, columns = ['res1', 'atom1', 'res2', 'atom2', 'dist', 'Evdw']) \
+                       .sort_values('Evdw', ascending = False, ignore_index = True)
     return out
 
 
-# --------------------------------------------------------------------------- surfaces
+# Surfaces
 def _write_heavy_pdb(at, path):
-    """Write heavy atoms of `at` as a plain PDB (standard residue names)."""
+    """ Write heavy atoms of `at` as a plain PDB (standard residue names). """
     with open(path, 'w') as fh:
         for i, a in enumerate(at[~at['is_h']].itertuples(), 1):
             name = a.name if len(a.name) == 4 else ' ' + a.name.ljust(3)
             resn = STANDARD_RESNAME.get(a.resname, a.resname)
             fh.write(f'ATOM  {i % 100000:5d} {name} {resn:>3} {a.chain}{a.resnum:4d}'
                      f'{a.icode or " ":1}   {a.x:8.3f}{a.y:8.3f}{a.z:8.3f}  1.00  0.00'
-                     f'          {a.element:>2}\n')
+                     f'{a.element:>2}\n')
         fh.write('END\n')
 
 
-def atom_asa(at, method='shrake', naccess_bin=None):
-    """Per-atom solvent accessible surface (Å^2) for the atoms in `at`, which are
+def atom_asa(at, method = 'shrake', naccess_bin = None):
+    """ Per-atom solvent accessible surface (Å^2) for the atoms in `at`, which are
     treated as an isolated system. Hydrogens get 0 (NACCESS ignores them by default).
 
     method: 'naccess' (requires naccess_bin, Linux/macOS) or 'shrake'
-            (Biopython Shrake-Rupley, probe 1.4 Å, works everywhere)."""
-    asa = pd.Series(0.0, index=at.index)
+            (Biopython Shrake-Rupley, probe 1.4 Å, works everywhere). """
+    asa = pd.Series(0.0, index = at.index)
     heavy = at[~at['is_h']]
     keys = list(zip(heavy['chain'], heavy['resnum'], heavy['icode'], heavy['name']))
     tmp = tempfile.mkdtemp()
@@ -200,8 +198,8 @@ def atom_asa(at, method='shrake', naccess_bin=None):
         _write_heavy_pdb(at, pdb)
         values = {}
         if method == 'naccess':
-            subprocess.run([naccess_bin, 'sys.pdb'], cwd=tmp, check=True,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.run([naccess_bin, 'sys.pdb'], cwd = tmp, check = True,
+                           stdout = subprocess.DEVNULL, stderr = subprocess.DEVNULL)
             with open(os.path.join(tmp, 'sys.asa')) as fh:
                 for line in fh:
                     if line.startswith('ATOM'):
@@ -210,21 +208,21 @@ def atom_asa(at, method='shrake', naccess_bin=None):
         else:
             from Bio.PDB import PDBParser
             from Bio.PDB.SASA import ShrakeRupley
-            st = PDBParser(QUIET=True).get_structure('s', pdb)
-            ShrakeRupley().compute(st[0], level='A')
+            st = PDBParser(QUIET = True).get_structure('s', pdb)
+            ShrakeRupley().compute(st[0], level = 'A')
             for a in st.get_atoms():
                 r = a.get_parent()
                 values[(r.get_parent().id, r.id[1], r.id[2].strip(), a.get_id())] = a.sasa
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        shutil.rmtree(tmp, ignore_errors = True)
     asa.loc[heavy.index] = [values.get(k, 0.0) for k in keys]
     return asa
 
 
-def solvation_change(at1, at2, method='shrake', naccess_bin=None):
-    """Per-atom solvation change on complex formation:
+def solvation_change(at1, at2, method = 'shrake', naccess_bin = None):
+    """ Per-atom solvation change on complex formation:
     fsrf * (ASA_in_complex - ASA_isolated). Sum = dGsolv(AB) - dGsolv(A) - dGsolv(B).
-    Returns (dsolv1, dsolv2, asa table)."""
+    Returns (dsolv1, dsolv2, asa table). """
     both = pd.concat([at1, at2])
     asa_c = atom_asa(both, method, naccess_bin)
     asa_1 = atom_asa(at1, method, naccess_bin)
@@ -236,13 +234,13 @@ def solvation_change(at1, at2, method='shrake', naccess_bin=None):
     return d1, d2, asa
 
 
-# --------------------------------------------------------------------------- Ala scanning
+# Ala scanning
 AMINO_ACIDS = {'ARG', 'ASN', 'ASP', 'CYS', 'GLN', 'GLU', 'HIS', 'ILE', 'LEU', 'LYS', 'MET',
                'PHE', 'PRO', 'SER', 'THR', 'TRP', 'TYR', 'VAL'} | set(STANDARD_RESNAME)
 
 
 def ala_removed_mask(at):
-    """True for atoms that disappear when the residue is replaced by Ala
+    """ True for atoms that disappear when the residue is replaced by Ala
     (side-chain atoms beyond CB). Gly, Ala and non-amino-acid groups
-    (e.g. ACE/NME caps) are never affected."""
+    (e.g. ACE/NME caps) are never affected. """
     return ~at['name'].isin(ALA_ATOMS) & at['resname'].isin(AMINO_ACIDS)

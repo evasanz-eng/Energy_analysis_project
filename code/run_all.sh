@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# =============================================================================
+
 #  LPKR / 2VGB  -  interface energy analysis  -  full pipeline
 #  Run from the folder that contains this file:   bash run_all.sh
-# =============================================================================
+
 set -euo pipefail
 
 PDB=data/2VGB.pdb            # raw structure downloaded from the PDB
@@ -15,12 +15,10 @@ OUT=results
 
 mkdir -p "$OUT"
 
-# -----------------------------------------------------------------------------
 echo "### STEP 1 - interfaces"
 python step1_interfaces.py "$PDB" --cutoff 7.0 --pairs $PAIRS \
        --clean "$PROT" --outdir "$OUT"
 
-# -----------------------------------------------------------------------------
 echo
 echo "### STEP 1b - structure preparation (hydrogens + charges)"
 # Only needs running once; skipped if the PDBQT already exists.
@@ -33,7 +31,6 @@ else
   echo "    $PDBQT already there, skipped"
 fi
 
-# -----------------------------------------------------------------------------
 echo
 echo "### STEP 2 - interaction energy"
 # --vdw_heavy is essential: without it, hydrogens placed chain-by-chain give
@@ -41,17 +38,14 @@ echo "### STEP 2 - interaction energy"
 python step2_energy.py "$PDBQT" --vdw "$VDW" --pairs $PAIRS --cutoff 7.0 \
        --asa naccess --naccess "$NACCESS" --vdw_heavy --outdir "$OUT"
 
-# -----------------------------------------------------------------------------
 echo
 echo "### STEP 3 - computational alanine scanning"
 python step3_alascan.py "$OUT" --hot 2.0 --outdir "$OUT"
 
-# -----------------------------------------------------------------------------
 echo
 echo "### STEP 4 - figures (needs the PyMOL GUI, run it by hand)"
 echo "    pymol step4_figures.pml"
 
-# -----------------------------------------------------------------------------
 echo
 echo "### STEP 5 - sequence variants"
 # First check which annotated variants actually fall inside an interface.
