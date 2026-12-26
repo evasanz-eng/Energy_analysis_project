@@ -7,3 +7,10 @@ __pycache__/
 results_foldx/rotabase.txt
 results_foldx/molecules/
 results_foldx/*.fxout.tmp
+
+# FoldX: estructuras intermedias de cada mutante (~190 MB). Se regeneran
+# relanzando el paso 6; lo que vale la pena guardar son los .fxout, los
+# PSSM_*.txt y el 2VGB_protein_Repair.pdb, que cuesta 40 minutos.
+results_foldx/*.pdb
+!results_foldx/2VGB_protein.pdb
+!results_foldx/2VGB_protein_Repair.pdb
